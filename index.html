@@ -1091,19 +1091,22 @@ let voices=[];const loadV=()=>{try{voices=speechSynthesis.getVoices()||[]}catch(
 if(window.speechSynthesis){loadV();try{speechSynthesis.addEventListener('voiceschanged',loadV)}catch(e){}}
 const enVoice=()=>{const us=voices.filter(v=>/^en[-_]US/i.test(v.lang)),en=voices.filter(v=>/^en/i.test(v.lang));return us.find(v=>/natural|online|google/i.test(v.name))||us[0]||en.find(v=>/natural|online|google/i.test(v.name))||en[0]||null};
 function synth(text){const s=window.speechSynthesis;if(!s){note(NOAUDIO);return}
-  loadV();const v=enVoice();if(!v&&voices.length)note(NOEN);
+  loadV();const v=enVoice();if(!v&&voices.length)note(NOEN+detail());
   if(s.speaking||s.pending)s.cancel();
   const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=rate===1?0.95:0.7;if(v)u.voice=v;
   let started=false;u.onstart=()=>{started=true};
-  u.onerror=e=>{if(e.error!=='interrupted'&&e.error!=='canceled')note(NOAUDIO)};
-  setTimeout(()=>{try{s.resume();s.speak(u)}catch(e){note(NOAUDIO)}},40);
-  setTimeout(()=>{if(!started&&!s.speaking&&(v||!voices.length))note(NOAUDIO)},3000)}
+  u.onerror=e=>{if(e.error!=='interrupted'&&e.error!=='canceled')note(NOAUDIO+detail())};
+  setTimeout(()=>{try{s.resume();s.speak(u)}catch(e){note(NOAUDIO+detail())}},40);
+  setTimeout(()=>{if(!started&&!s.speaking&&(v||!voices.length))note(NOAUDIO+detail())},3000)}
+/* Diagnóstico da voz do Claude, mostrado junto do aviso */
+let ttsInfo=window.claude&&window.claude.use?'ainda carregando':'';
+const detail=()=>ttsInfo&&ttsInfo!=='ok'?` (Detalhe: voz do Claude ${ttsInfo}.)`:'';
 /* Voz do Claude, quando disponível; se não começar a falar, usa a do navegador */
 let ttsOn=false;
 function say(text){if(!tts){synth(text);return}
   ttsOn=false;let fell=false;const fall=()=>{if(fell)return;fell=true;try{tts.stop()}catch(e){}synth(text)};
-  tts.speak(text,{language:'en',rate}).catch(e=>{const c=e&&e.code;if(c==='not_granted'){tts=null;fall()}else if(c!=='viewer_stopped'&&c!=='busy')fall()});
-  setTimeout(()=>{if(!ttsOn)fall()},4000)}
+  tts.speak(text,{language:'en',rate}).catch(e=>{const c=e&&e.code;if(c!=='viewer_stopped')ttsInfo='com erro '+(c||'desconhecido');if(c==='not_granted'){tts=null;ttsInfo='desativada nas configurações';fall()}else if(c!=='viewer_stopped'&&c!=='busy')fall()});
+  setTimeout(()=>{if(!ttsOn){if(ttsInfo==='ok')ttsInfo='sem resposta';fall()}},4000)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b){e.stopPropagation();e.preventDefault();say(b.dataset.say)}},true);
 
 /* ---------- MICROFONE ---------- */
@@ -1134,7 +1137,7 @@ function nativeDict(){const SR=window.SpeechRecognition||window.webkitSpeechReco
       r.start()}catch(err){rec=null;rej({code:'failed'})}})},
     stop(){return new Promise(ok=>{if(!rec)return ok();stopRes=ok;try{rec.stop()}catch(e){ok()}})}}}
 if(window.claude&&window.claude.use){
-  window.claude.use('tts').then(t=>{if(t){tts=t;try{t.onState(({state})=>{if(state==='speaking')ttsOn=true})}catch(e){}}}).catch(()=>{});
+  window.claude.use('tts').then(t=>{ttsInfo=t?'ok':'indisponível aqui';if(t){tts=t;try{t.onState(({state})=>{if(state==='speaking')ttsOn=true})}catch(e){}}}).catch(()=>{});
   window.claude.use('dictation').then(d=>{if(d)setupDict(d)}).catch(()=>{});
 }else{const n=nativeDict();if(n)setupDict(n)}
 
