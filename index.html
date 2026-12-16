@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inglês na prática</title>
+<meta name="claude:search" content="App para estudar inglês praticando: vocabulário das palavras mais comuns, com pronúncia aproximada escrita em português (como “uát” para what), verbos no presente, passado e futuro, e a pronúncia do -ED (/t/, /d/, /ɪd/). Cada tópico tem sua aba, com áudio das palavras e frases, exercícios de arrastar para colunas, ditado, tradução e respostas por voz. Parece um caderno de exercícios interativo, com faixa vermelha no topo e abas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#131418);--ink:light-dark(#16181d,#f1efe9);--mut:light-dark(#5b5f6b,#a9acb6);--line:light-dark(#e7e3db,#2c2e36);--card:light-dark(#f7f5f0,#1c1e24);--red:light-dark(#e2412e,#b8331f);--hi:#ffd23f;--t:light-dark(#d93a26,#ff7a66);--d:light-dark(#2752e0,#7f9cff);--id:light-dark(#a87300,#f2b928);--ok:light-dark(#127a45,#4fd18b);--bad:light-dark(#c62828,#ff7b7b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.05;margin:0}
+h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:8px}
+h3{font-size:20px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+header{background:var(--red);color:#fff}
+header .wrap{padding-top:clamp(20px,3vw,36px)}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+header h1{font-size:clamp(34px,5vw,52px)}
+header p{margin:8px 0 0;max-width:60ch;opacity:.92}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:14px}
+#stats{background:rgba(0,0,0,.18);padding:8px 12px;border-radius:999px}
+.speed{display:flex;background:rgba(0,0,0,.18);border-radius:999px;padding:3px}
+.speed button{border:0;background:none;color:#fff;padding:8px 14px;border-radius:999px;min-height:38px}
+.speed button[aria-pressed=true]{background:#fff;color:#16181d}
+nav{display:flex;gap:4px;margin-top:22px;overflow-x:auto;scrollbar-width:none}
+nav button{flex:none;border:0;background:rgba(255,255,255,.14);color:#fff;padding:12px 18px;border-radius:12px 12px 0 0;font-weight:600;min-height:48px}
+nav button:hover{background:rgba(255,255,255,.26)}
+nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+main section{padding-block:clamp(24px,3.5vw,48px)}
+.lead{color:var(--mut);margin:0 0 20px;max-width:70ch}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.seg{display:inline-flex;flex-wrap:wrap;gap:6px}
+.seg button,.btn{border:1.5px solid var(--line);background:var(--bg);padding:9px 16px;border-radius:999px;min-height:44px;font-weight:500}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.main{background:var(--red);border-color:var(--red);color:#fff;font-weight:600}
+.btn.dark{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:600}
+.btn:hover{border-color:var(--ink)}
+.btn svg,.ic svg{width:20px;height:20px;flex:none}
+.btn{display:inline-flex;align-items:center;gap:8px}
+.ic{border:0;background:none;padding:0;width:44px;height:44px;display:inline-grid;place-items:center;border-radius:50%;color:var(--mut);flex:none}
+.ic:hover{background:var(--card);color:var(--ink)}
+.ic.sm{width:36px;height:36px}.ic.sm svg{width:17px;height:17px}
+.mic{display:none}
+body.hasmic .mic{display:inline-flex}
+body.hasmic .nomic{display:none}
+.nomic{font-size:14px;color:var(--mut);margin:8px 0 0}
+.btn.on{background:var(--bad);border-color:var(--bad);color:#fff}
+.btn.on::after{content:"";width:8px;height:8px;border-radius:50%;background:#fff;animation:p 1s infinite}
+@keyframes p{50%{opacity:.2}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+input[type=search],input[type=text],textarea,select{font-size:16px;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 14px;min-height:44px}
+textarea{width:100%;resize:vertical;min-height:88px}
+label.chk{display:inline-flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}
+label.chk input{width:20px;height:20px;accent-color:var(--red)}
+.muted{color:var(--mut);font-size:14px}
+
+/* Palavras */
+#wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px;margin-top:18px}
+.w{background:var(--card);border-radius:14px;padding:12px 8px 12px 16px;cursor:default}
+.wh{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;padding-right:44px;position:relative}
+.wh .ic{position:absolute;right:0;top:-6px}
+.wh b{font-family:Outfit,sans-serif;font-size:24px;font-weight:600}
+.pr{font:500 16px Inter,sans-serif;color:var(--d)}
+.pr.vp{display:block;font-size:14px;margin-top:2px}
+.tag{font-size:13px;color:var(--mut);margin-left:auto;font-weight:400}
+.w .pt{margin:2px 0 6px;font-weight:500;display:flex;gap:8px;align-items:baseline;padding-right:8px}
+.w .ex{margin:0;color:var(--mut);font-size:15px;display:flex;align-items:center;gap:4px;justify-content:space-between}
+.quiz .w{cursor:pointer}
+.quiz .w:not(.show) .pt{filter:blur(7px);user-select:none}
+.empty{color:var(--mut);padding:30px 0}
+
+/* Verbos */
+.tenses{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin-bottom:28px}
+.tense{border-top:5px solid var(--c);background:var(--card);border-radius:0 0 14px 14px;padding:16px 18px}
+.tense h3{margin-bottom:10px}
+.tense dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:15px}
+.tense dt{color:var(--mut)}
+.tense dd{margin:0}
+.tense p{font-size:14px;color:var(--mut);margin:12px 0 0}
+code{font-family:inherit;background:light-dark(#fff1b8,#3a3210);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+.quizbox{background:var(--ink);color:var(--bg);border-radius:18px;padding:20px;margin-bottom:28px;display:grid;gap:12px}
+.quizbox .q{font-size:clamp(20px,2.6vw,26px);font-family:Outfit,sans-serif}
+.quizbox .q span{opacity:.7;font-size:.8em}
+.quizbox input{background:var(--bg);color:var(--ink);border-color:transparent;width:min(100%,260px)}
+.quizbox .btn{border-color:rgba(127,127,127,.5);background:transparent;color:var(--bg)}
+.quizbox .btn.main{background:var(--red);border-color:var(--red);color:#fff}
+.quizbox .nomic{color:inherit;opacity:.7}
+.quizbox label.chk{font-size:14px}
+#vqr{min-height:1.5em;font-weight:600}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th{text-align:left;font-size:13px;color:var(--mut);font-weight:500;padding:8px 10px;border-bottom:2px solid var(--ink)}
+td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+tbody tr.v{cursor:pointer}
+tbody tr.v:hover{background:var(--card)}
+td.b{font-family:Outfit,sans-serif;font-size:19px;font-weight:600}
+.irr{display:inline-block;font-size:12px;font-weight:600;color:var(--t);margin-left:6px;font-family:Inter,sans-serif}
+td.det{background:var(--card);padding:16px}
+.ex3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.ex3 h4{margin:0 0 4px;font-size:14px;color:var(--mut);font-weight:600}
+.ex3 p{margin:0;display:flex;align-items:center;justify-content:space-between;gap:4px}
+
+/* ED */
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px}
+.rule{border-radius:16px;padding:18px;background:var(--card);border-top:6px solid var(--c)}
+.rule .snd{font-family:Outfit,sans-serif;font-size:46px;font-weight:700;color:var(--c);line-height:1}
+.rule p{margin:8px 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 12px;font-size:15px;min-height:36px;display:inline-flex;align-items:center;gap:6px}
+.chip:hover{border-color:var(--c)}
+.chip svg{width:14px;height:14px;color:var(--mut)}
+.pr.cp{font-size:13px;font-style:normal}
+.tip{margin:16px 0 0;padding:14px 18px;border-left:5px solid var(--hi);background:light-dark(#fffbe6,#26230f);border-radius:0 12px 12px 0}
+.ct{--c:var(--t)}.cd{--c:var(--d)}.cid{--c:var(--id)}
+.exhead{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:end;margin:40px 0 14px}
+#pool{min-height:84px;border:2px dashed var(--line);border-radius:16px;padding:12px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
+#pool:empty::before{content:"Todos os cartões estão nas colunas. Clique em Verificar.";color:var(--mut);align-self:center}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.zone{border-radius:16px;background:var(--card);border:2px solid transparent;min-height:200px;padding:10px;display:flex;flex-direction:column;gap:8px;cursor:pointer}
+.zone.over,.picking .zone:hover{border-color:var(--c)}
+.zone h3{display:flex;align-items:baseline;gap:8px;color:var(--c);font-size:26px;padding:2px 4px 6px;border-bottom:3px solid var(--c)}
+.zone h3 small{font-size:13px;color:var(--mut);font-family:Inter,sans-serif;font-weight:500}
+.edc{background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:4px 2px 4px 12px;display:flex;align-items:center;gap:2px;cursor:grab;font-size:16px;box-shadow:0 1px 0 var(--line)}
+#pool .edc{flex:0 1 auto}
+.edc span{flex:1}
+.edc mark{background:var(--hi);color:#16181d;padding:0 2px;border-radius:3px}
+.edc.sel{border-color:var(--ink);box-shadow:0 0 0 3px var(--hi)}
+.edc.ok{border-color:var(--ok)}
+.edc.bad{border-color:var(--bad);background:light-dark(#fdecec,#2c1717)}
+.edc small{font-size:13px;color:var(--bad);font-weight:600;padding-right:6px}
+#edres{font-weight:600;min-height:1.5em;margin-top:12px}
+.voice{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+#edheard{color:var(--mut);font-size:15px}
+@media(max-width:560px){.cols{gap:6px}.zone{padding:6px}.zone h3{font-size:20px}.edc{font-size:14px;padding-left:8px}.zone h3 small{display:none}}
+
+/* Fala / Escrita */
+.stage{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;margin-top:18px}
+@media(max-width:800px){.stage{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border-radius:20px;padding:clamp(18px,3vw,30px)}
+.big{font-family:Outfit,sans-serif;font-size:clamp(26px,3.6vw,40px);line-height:1.15;margin:0 0 8px}
+.card .pt{color:var(--mut);margin:0 0 20px;font-size:17px}
+.count{font-size:14px;color:var(--mut);margin-bottom:10px}
+.res{display:grid;gap:10px;align-content:start}
+.res .words{font-size:22px;font-family:Outfit,sans-serif;line-height:1.4}
+.words .g{color:var(--ok)}
+.words .r{color:var(--bad);text-decoration:underline wavy;text-underline-offset:4px}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok);width:0}
+.said{color:var(--mut);font-size:15px}
+.verdict{font-weight:700;font-size:18px}
+.hint{font-family:Outfit,sans-serif;font-size:20px;letter-spacing:.04em;color:var(--mut)}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;padding-block:20px}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<style>@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-size:13px;font-family:Inter,sans-serif;font-weight:400}.stack td:empty{display:none}.stack td.det{padding:14px}.stack td.det::before{display:none}.stack tr.v{border-bottom:1px solid var(--line)}}</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Inglês na prática</h1>
+        <p>Vocabulário, verbos e pronúncia para treinar ouvindo, falando e escrevendo.</p>
+      </div>
+      <div class="tools">
+        <span id="stats">Hoje: nenhum exercício ainda</span>
+        <div class="speed" role="group" aria-label="Velocidade do áudio">
+          <button type="button" id="sp1" aria-pressed="true">Normal</button>
+          <button type="button" id="sp2" aria-pressed="false">Devagar</button>
+        </div>
+      </div>
+    </div>
+    <nav role="tablist" aria-label="Tópicos">
+      <button role="tab" data-tab="palavras" id="t-palavras">Palavras</button>
+      <button role="tab" data-tab="verbos" id="t-verbos">Verbos e tempos</button>
+      <button role="tab" data-tab="ed" id="t-ed">Regra do -ED</button>
+      <button role="tab" data-tab="fala" id="t-fala">Fala</button>
+      <button role="tab" data-tab="escrita" id="t-escrita">Escrita</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- PALAVRAS -->
+  <section id="v-palavras">
+    <h2>Palavras mais comuns</h2>
+    <p class="lead">Cerca de 200 das palavras mais frequentes do inglês, com tradução e um exemplo. Em azul, a <b>pronúncia aproximada</b>, escrita como se lê em português, com a sílaba forte em maiúsculas. Ela é só um apoio: clique no alto-falante para ouvir o som real. Ative “Esconder tradução” para se testar: clique no cartão para revelar.</p>
+    <div class="row">
+      <input type="search" id="wq" placeholder="Buscar em inglês ou português" aria-label="Buscar palavra" style="flex:1 1 240px">
+      <div class="seg" id="wf" role="group" aria-label="Filtrar por classe">
+        <button type="button" data-f="all" aria-pressed="true">Todas</button>
+        <button type="button" data-f="v" aria-pressed="false">Verbos</button>
+        <button type="button" data-f="n" aria-pressed="false">Substantivos</button>
+        <button type="button" data-f="a" aria-pressed="false">Adjetivos</button>
+        <button type="button" data-f="adv" aria-pressed="false">Advérbios</button>
+        <button type="button" data-f="o" aria-pressed="false">Outras</button>
+      </div>
+      <label class="chk"><input type="checkbox" id="whide"> Esconder tradução</label>
+    </div>
+    <p class="muted" id="wcount"></p>
+    <div id="wgrid"></div>
+  </section>
+
+  <!-- VERBOS -->
+  <section id="v-verbos" hidden>
+    <h2>Verbos: presente, passado e futuro</h2>
+    <p class="lead">As três estruturas lado a lado, depois a tabela dos verbos mais usados. Clique em um verbo para ver frases afirmativas, negativas e perguntas nos três tempos.</p>
+    <div class="tenses">
+      <div class="tense ct" style="--c:var(--d)">
+        <h3>Presente simples</h3>
+        <dl>
+          <dt>Afirmativa</dt><dd>I work · <b>she works</b></dd>
+          <dt>Negativa</dt><dd><code>don’t</code> / <code>doesn’t</code> + verbo</dd>
+          <dt>Pergunta</dt><dd><code>Do</code> / <code>Does</code> + sujeito + verbo?</dd>
+        </dl>
+        <p>Com he, she, it o verbo ganha -s: <code>works</code>. Termina em s, sh, ch, x, o → -es (<code>watches</code>, <code>goes</code>). Consoante + y → -ies (<code>studies</code>). <code>have</code> → <code>has</code>.</p>
+      </div>
+      <div class="tense" style="--c:var(--t)">
+        <h3>Passado simples</h3>
+        <dl>
+          <dt>Afirmativa</dt><dd>I <b>worked</b> · she <b>went</b></dd>
+          <dt>Negativa</dt><dd><code>didn’t</code> + verbo na forma base</dd>
+          <dt>Pergunta</dt><dd><code>Did</code> + sujeito + verbo?</dd>
+        </dl>
+        <p>Regulares ganham -ed (termina em e → -d; consoante + y → -ied; <code>stop</code> → <code>stopped</code>). Irregulares têm forma própria. A mesma forma serve para todas as pessoas.</p>
+      </div>
+      <div class="tense" style="--c:var(--id)">
+        <h3>Futuro com will</h3>
+        <dl>
+          <dt>Afirmativa</dt><dd>I <b>will work</b> · she’ll work</dd>
+          <dt>Negativa</dt><dd><code>won’t</code> + verbo</dd>
+          <dt>Pergunta</dt><dd><code>Will</code> + sujeito + verbo?</dd>
+        </dl>
+        <p>O verbo nunca muda depois de will. Para planos já decididos, use <code>going to</code>: I’m going to travel.</p>
+      </div>
+    </div>
+
+    <div class="quizbox" id="vq">
+      <div class="row" style="justify-content:space-between">
+        <strong>Pratique os verbos</strong>
+        <label class="chk"><input type="checkbox" id="vqirr" checked> Só irregulares</label>
+      </div>
+      <div class="q" id="vqq"></div>
+      <form class="row" id="vqf">
+        <input type="text" id="vqa" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Sua resposta" placeholder="Sua resposta">
+        <button class="btn main" type="submit">Verificar</button>
+        <button class="btn mic" type="button" id="vqmic">MIC Responder falando</button>
+        <button class="btn" type="button" id="vqnext">Próximo</button>
+      </form>
+      <div id="vqr" aria-live="polite"></div>
+      <p class="nomic">Responder por voz funciona no Chrome, no Edge ou no app Claude para desktop.</p>
+    </div>
+
+    <div class="row" style="margin-bottom:12px">
+      <input type="search" id="vqs" placeholder="Buscar verbo" aria-label="Buscar verbo" style="flex:1 1 200px">
+      <div class="seg" id="vf" role="group" aria-label="Filtrar verbos">
+        <button type="button" data-f="all" aria-pressed="true">Todos</button>
+        <button type="button" data-f="reg" aria-pressed="false">Regulares</button>
+        <button type="button" data-f="irr" aria-pressed="false">Irregulares</button>
+      </div>
+    </div>
+    <div class="scroll">
+      <table class="stack" id="vt">
+        <thead><tr><th>Verbo</th><th>Tradução</th><th>Presente</th><th>Passado</th><th>Particípio</th><th>Futuro</th><th>Ouvir</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ED -->
+  <section id="v-ed" hidden>
+    <h2>A regra do -ED</h2>
+    <p class="lead">O -ed do passado tem três sons. O que decide é o último <b>som</b> do verbo, não a letra. Clique nas palavras para ouvir.</p>
+    <div class="rules" id="rules"></div>
+    <p class="tip">Dica: fale o último som do verbo com a mão na garganta. Vibrou? É <b>/d/</b>. Não vibrou? É <b>/t/</b>. Termina em som de t ou d? É <b>/ɪd/</b> e ganha uma sílaba. Atenção: <i>danced</i> termina em som de s → /t/; <i>closed</i> termina em som de z → /d/.<br>Em azul, a pronúncia aproximada. Nos sons /t/ e /d/ o -ed é só a consoante, sem vogal no fim: <b>uârkt</b>, e não “uórkedi”; <b>plêid</b>, e não “plêidi”. No exercício, a pronúncia só aparece depois de verificar, para não entregar a resposta.</p>
+
+    <div class="exhead">
+      <div>
+        <h2 style="margin:0">Exercício: em qual coluna?</h2>
+        <p class="muted" style="margin:6px 0 0">Arraste cada cartão, ou clique no cartão e depois na coluna. No teclado: selecione o cartão e tecle 1, 2 ou 3.</p>
+      </div>
+      <div class="seg" id="edm" role="group" aria-label="Tipo de cartão">
+        <button type="button" data-m="w" aria-pressed="true">Palavras</button>
+        <button type="button" data-m="s" aria-pressed="false">Frases</button>
+      </div>
+    </div>
+    <div id="edboard">
+      <div id="pool" class="zone0" data-col=""></div>
+      <div class="cols">
+        <div class="zone ct" data-col="t"><h3>/t/ <small>1 · T</small></h3></div>
+        <div class="zone cd" data-col="d"><h3>/d/ <small>2 · D</small></h3></div>
+        <div class="zone cid" data-col="id"><h3>/ɪd/ <small>3 · ID</small></h3></div>
+      </div>
+    </div>
+    <div class="voice">
+      <button class="btn main" type="button" id="edcheck">Verificar</button>
+      <button class="btn" type="button" id="ednew">Nova rodada</button>
+      <button class="btn mic" type="button" id="edmic">MIC Responder por voz</button>
+      <span id="edheard" aria-live="polite"></span>
+    </div>
+    <p class="nomic">Responder por voz funciona no Chrome, no Edge ou no app Claude para desktop.</p>
+    <p class="muted mic" style="display:none" id="edvhelp">Por voz: o cartão destacado é a vez. Diga “T”, “D” ou “I D” (ou “one”, “two”, “three”).</p>
+    <div id="edres" aria-live="polite"></div>
+  </section>
+
+  <!-- FALA -->
+  <section id="v-fala" hidden>
+    <h2>Prática de fala</h2>
+    <p class="lead">Ouça a frase, fale em voz alta e veja quais palavras foram reconhecidas. Use “Devagar” no topo para ouvir com calma.</p>
+    <div class="seg" id="fd" role="group" aria-label="Conjunto de frases"></div>
+    <div class="stage">
+      <div class="card">
+        <div class="count" id="fcount"></div>
+        <p class="big" id="fphr"></p>
+        <p class="pt" id="fpt"></p>
+        <div class="row">
+          <button class="btn dark" type="button" id="fsay">SPK Ouvir</button>
+          <button class="btn main mic" type="button" id="fmic">MIC Falar</button>
+          <button class="btn" type="button" id="fnext">Próxima</button>
+        </div>
+        <p class="nomic">O reconhecimento de fala funciona no Chrome, no Edge ou no app Claude para desktop. Aqui você ainda pode ouvir e repetir.</p>
+      </div>
+      <div class="card res" id="fres" aria-live="polite">
+        <h3>Seu resultado</h3>
+        <p class="muted" style="margin:0">Clique em Falar, leia a frase e clique de novo para terminar (ou aguarde: paramos sozinhos após uma pausa).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESCRITA -->
+  <section id="v-escrita" hidden>
+    <h2>Prática de escrita</h2>
+    <p class="lead">No ditado, ouça e escreva o que entendeu. Na tradução, escreva em inglês a frase em português. Você também pode responder falando.</p>
+    <div class="row">
+      <div class="seg" id="em" role="group" aria-label="Modo">
+        <button type="button" data-m="dit" aria-pressed="true">Ditado</button>
+        <button type="button" data-m="tra" aria-pressed="false">Tradução</button>
+      </div>
+      <div class="seg" id="ed" role="group" aria-label="Conjunto de frases"></div>
+    </div>
+    <div class="stage">
+      <div class="card">
+        <div class="count" id="ecount"></div>
+        <div id="eprompt"></div>
+        <form id="ef">
+          <textarea id="ea" rows="3" placeholder="Escreva em inglês" aria-label="Sua resposta em inglês" autocapitalize="sentences" spellcheck="false"></textarea>
+          <div class="row" style="margin-top:12px">
+            <button class="btn main" type="submit">Verificar</button>
+            <button class="btn mic" type="button" id="emic">MIC Ditar resposta</button>
+            <button class="btn" type="button" id="ehint">Dica</button>
+            <button class="btn" type="button" id="enext">Próxima</button>
+          </div>
+        </form>
+        <p class="hint" id="ehintout"></p>
+      </div>
+      <div class="card res" id="eres" aria-live="polite">
+        <h3>Correção</h3>
+        <p class="muted" style="margin:0">Enter verifica. Shift + Enter quebra a linha. Pontuação e maiúsculas não contam.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">Áudio em inglês americano. O progresso de hoje fica salvo só neste navegador.</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const IC={spk:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',mic:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'};
+const spkBtn=(t,sm)=>`<button type="button" class="ic${sm?' sm':''}" data-say="${esc(t)}" aria-label="Ouvir: ${esc(t)}">${IC.spk}</button>`;
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const lines=t=>t.trim().split('\n').map(l=>l.trim().split('|'));
+for(const b of $$('.btn')){b.innerHTML=b.innerHTML.replace('MIC',IC.mic).replace('SPK',IC.spk)}
+
+/* ---------- DADOS ---------- */
+const WORDS=lines(`the|d|o, a, os, as|The meeting starts at nine.
+be|v|ser, estar|I want to be on time.
+to|prep|para, a|I go to work by bus.
+of|prep|de|A cup of coffee, please.
+and|c|e|Tea and milk, please.
+a|d|um, uma|I have a question.
+in|prep|em, dentro de|She lives in London.
+that|p|que, aquele|I think that you are right.
+have|v|ter|I have two brothers.
+I|p|eu|I am ready.
+it|p|ele, ela (coisa)|It is very easy.
+for|prep|para, por|This is for you.
+not|adv|não|I am not tired.
+on|prep|em, sobre|The book is on the table.
+with|prep|com|Come with me.
+he|p|ele|He works from home.
+as|c|como, enquanto|As I said, it is late.
+you|p|você, vocês|You look great.
+do|v|fazer|What do you do?
+at|prep|em, às|See you at five.
+this|p|este, isto|This is my desk.
+but|c|mas|It is small but nice.
+his|p|dele|His car is red.
+by|prep|por, de (meio)|I go by train.
+from|prep|de (origem)|I am from Brazil.
+they|p|eles, elas|They are my friends.
+we|p|nós|We need more time.
+say|v|dizer|What did you say?
+her|p|dela, a ela|I called her yesterday.
+she|p|ela|She is a designer.
+or|c|ou|Coffee or tea?
+will|aux|vai (futuro)|I will call you later.
+my|p|meu, minha|My name is Ana.
+one|n|um, uma|I only need one.
+all|d|todos, tudo|All the files are ready.
+would|aux|-ria (condicional)|I would like a coffee.
+there|adv|lá, há|There is a problem.
+their|p|deles, delas|Their office is big.
+what|p|o que, qual|What time is it?
+so|adv|então, tão|It was so good.
+up|adv|para cima|Please speak up.
+out|adv|fora|Let's go out tonight.
+if|c|se|If you want, I can help.
+about|prep|sobre|Tell me about your day.
+who|p|quem|Who is calling?
+get|v|conseguir, pegar, chegar|I get home at six.
+which|p|qual|Which one do you prefer?
+go|v|ir|Let's go now.
+me|p|mim, me|Call me tomorrow.
+when|adv|quando|When is the meeting?
+make|v|fazer, criar|I make breakfast every day.
+can|aux|poder, conseguir|Can you help me?
+like|v|gostar|I like this song.
+time|n|tempo, vez|We don't have time.
+no|d|não, nenhum|No problem.
+just|adv|apenas, acabou de|I just arrived.
+him|p|ele, o|I saw him today.
+know|v|saber, conhecer|I know the answer.
+take|v|pegar, levar|Take your time.
+people|n|pessoas|Many people work here.
+into|prep|para dentro de|Come into the room.
+year|n|ano|This year was great.
+your|p|seu, sua|Is this your bag?
+good|a|bom, boa|Good morning!
+some|d|alguns, um pouco|I need some help.
+could|aux|poderia|Could you repeat that?
+them|p|eles, os, as|I sent them an email.
+see|v|ver|I see what you mean.
+other|a|outro|The other option is better.
+than|c|do que|She is taller than me.
+then|adv|então, depois|First we eat, then we sleep.
+now|adv|agora|I am busy now.
+look|v|olhar, parecer|Look at this chart.
+only|adv|apenas, só|I only have five minutes.
+come|v|vir|Come here, please.
+its|p|seu, sua (de coisa)|The company changed its logo.
+over|prep|sobre, acabado|The meeting is over.
+think|v|pensar, achar|I think it is a good idea.
+also|adv|também|I also speak Spanish.
+back|adv|de volta|I will be back soon.
+after|prep|depois de|Let's talk after lunch.
+use|v|usar|Can I use your pen?
+two|n|dois|I have two kids.
+how|adv|como|How are you?
+our|p|nosso, nossa|Our team is small.
+work|v|trabalhar|I work in technology.
+first|a|primeiro|This is my first day.
+well|adv|bem|She speaks English well.
+way|n|caminho, jeito|This is the best way.
+even|adv|até, mesmo|Even I can do it.
+new|a|novo|I have a new phone.
+want|v|querer|I want a break.
+because|c|porque|I'm late because of the traffic.
+any|d|algum, qualquer|Do you have any questions?
+these|p|estes, estas|These shoes are new.
+give|v|dar|Give me a minute.
+day|n|dia|Have a nice day!
+most|d|a maioria, o mais|Most people agree.
+us|p|nós, nos|Join us for lunch.
+need|v|precisar|I need your help.
+feel|v|sentir|I feel great today.
+try|v|tentar|Try again.
+leave|v|sair, deixar|I leave work at six.
+call|v|ligar, chamar|Call me later.
+ask|v|perguntar, pedir|Can I ask a question?
+tell|v|contar, dizer|Tell me the truth.
+find|v|encontrar|I can't find my keys.
+help|v|ajudar|Can you help me?
+talk|v|conversar|Let's talk tomorrow.
+start|v|começar|The class starts at eight.
+show|v|mostrar|Show me your screen.
+hear|v|ouvir|I can't hear you.
+play|v|jogar, tocar|We play football on Sundays.
+run|v|correr, administrar|I run every morning.
+move|v|mover, mudar-se|We moved to a new office.
+live|v|morar, viver|I live near the beach.
+believe|v|acreditar|I believe you.
+bring|v|trazer|Bring your laptop.
+write|v|escrever|Write your name here.
+learn|v|aprender|I learn something new every day.
+understand|v|entender|I don't understand.
+open|v|abrir|Open the window, please.
+meet|v|conhecer, encontrar|Nice to meet you.
+pay|v|pagar|I will pay the bill.
+read|v|ler|I read the news every morning.
+send|v|enviar|Send me the file.
+wait|v|esperar|Wait a second.
+change|v|mudar|Things change fast.
+thing|n|coisa|One more thing.
+man|n|homem|The man is waiting outside.
+woman|n|mulher|That woman is my boss.
+child|n|criança|The child is sleeping.
+world|n|mundo|It's a small world.
+life|n|vida|Life is good.
+hand|n|mão|Raise your hand.
+part|n|parte|This is the best part.
+place|n|lugar|What a beautiful place!
+week|n|semana|See you next week.
+company|n|empresa|I work for a big company.
+problem|n|problema|We have a problem.
+number|n|número|What is your phone number?
+home|n|casa, lar|I'm at home.
+water|n|água|A glass of water, please.
+room|n|sala, quarto|The room is ready.
+money|n|dinheiro|I don't have money.
+job|n|trabalho, emprego|I love my job.
+question|n|pergunta|Good question!
+friend|n|amigo|She is my best friend.
+family|n|família|My family is big.
+team|n|equipe|Our team won.
+meeting|n|reunião|The meeting was long.
+idea|n|ideia|That's a great idea.
+food|n|comida|The food is delicious.
+city|n|cidade|I love this city.
+house|n|casa|Their house is beautiful.
+word|n|palavra|What does this word mean?
+name|n|nome|What is your name?
+night|n|noite|Good night!
+morning|n|manhã|I study in the morning.
+great|a|ótimo|You did a great job.
+little|a|pequeno, pouco|I speak a little English.
+big|a|grande|It's a big decision.
+long|a|longo, comprido|It was a long day.
+old|a|velho, antigo|This is an old house.
+small|a|pequeno|I live in a small town.
+next|a|próximo|See you next time.
+important|a|importante|This is very important.
+bad|a|ruim|It's not bad.
+same|a|mesmo|We have the same phone.
+easy|a|fácil|English can be easy.
+hard|a|difícil, duro|This exercise is hard.
+sure|a|certo, claro|Are you sure?
+ready|a|pronto|Dinner is ready.
+right|a|certo, direita|You are right.
+happy|a|feliz|I'm happy to help.
+busy|a|ocupado|I'm busy right now.
+late|a|atrasado, tarde|Sorry, I'm late.
+free|a|livre, grátis|Are you free tomorrow?
+very|adv|muito|Thank you very much.
+really|adv|realmente, mesmo|I really like it.
+always|adv|sempre|I always drink coffee.
+never|adv|nunca|I never work on Sundays.
+often|adv|com frequência|We often eat out.
+sometimes|adv|às vezes|Sometimes I walk to work.
+here|adv|aqui|Come here.
+today|adv|hoje|Today is Monday.
+tomorrow|adv|amanhã|See you tomorrow.
+yesterday|adv|ontem|I called you yesterday.
+again|adv|de novo|Say that again, please.
+still|adv|ainda|I still have time.
+too|adv|também, demais|It's too expensive.`);
+const PRON=Object.fromEntries(lines(`the|dâ
+be|bí
+to|tu
+of|óv
+and|énd
+a|â
+in|ín
+that|dét
+have|rév
+I|ái
+it|ít
+for|fór
+not|nát
+on|án
+with|uíd
+he|rí
+as|éz
+you|iú
+do|dú
+at|ét
+this|dís
+but|bât
+his|ríz
+by|bái
+from|frâm
+they|dêi
+we|uí
+say|sêi
+her|rêr
+she|chí
+or|ór
+will|uíl
+my|mái
+one|uân
+all|ól
+would|uúd
+there|dér
+their|dér
+what|uát
+so|sôu
+up|âp
+out|áut
+if|íf
+about|a-BÁUT
+who|rú
+get|guét
+which|uítch
+go|gôu
+me|mí
+when|uén
+make|mêik
+can|kén
+like|láik
+time|táim
+no|nôu
+just|djâst
+him|rím
+know|nôu
+take|têik
+people|PÍ-pou
+into|ÍN-tu
+year|iír
+your|iór
+good|gúd
+some|sâm
+could|kúd
+them|dém
+see|sí
+other|Â-dêr
+than|dén
+then|dén
+now|náu
+look|lúk
+only|ÔUN-li
+come|kâm
+its|íts
+over|ÔU-vêr
+think|tínk
+also|ÓL-sôu
+back|bék
+after|ÉF-târ
+use|iúz
+two|tú
+how|ráu
+our|áuar
+work|uârk
+first|fârst
+well|uél
+way|uêi
+even|Í-vin
+new|nú
+want|uánt
+because|bi-KÓZ
+any|É-ni
+these|díz
+give|guív
+day|dêi
+most|môust
+us|âs
+need|níd
+feel|fíl
+try|trái
+leave|lív
+call|kól
+ask|ésk
+tell|tél
+find|fáind
+help|rélp
+talk|tók
+start|stárt
+show|chôu
+hear|rír
+play|plêi
+run|rân
+move|múv
+live|lív
+believe|bi-LÍV
+bring|bríng
+write|ráit
+learn|lârn
+understand|ân-dêr-STÉND
+open|ÔU-pen
+meet|mít
+pay|pêi
+read|ríd
+send|sénd
+wait|uêit
+change|tchêindj
+thing|tíng
+man|mén
+woman|UÚ-man
+child|tcháild
+world|uârld
+life|láif
+hand|rénd
+part|párt
+place|plêis
+week|uík
+company|KÂM-pa-ni
+problem|PRÁ-blem
+number|NÂM-bêr
+home|rôum
+water|UÓ-rêr
+room|rúm
+money|MÂ-ni
+job|djáb
+question|KUÉS-tchan
+friend|frénd
+family|FÉ-mi-li
+team|tím
+meeting|MÍ-rin
+idea|ai-DÍ-a
+food|fúd
+city|SÍ-ri
+house|ráus
+word|uârd
+name|nêim
+night|náit
+morning|MÓR-nin
+great|grêit
+little|LÍ-rou
+big|bíg
+long|lóng
+old|ôuld
+small|smól
+next|nékst
+important|im-PÓR-tant
+bad|béd
+same|sêim
+easy|Í-zi
+hard|rárd
+sure|chúr
+ready|RÉ-di
+right|ráit
+happy|RÉ-pi
+busy|BÍ-zi
+late|lêit
+free|frí
+very|VÉ-ri
+really|RÍ-li
+always|ÓL-uêiz
+never|NÉ-vêr
+often|Ó-fen
+sometimes|SÂM-taimz
+here|rír
+today|tu-DÊI
+tomorrow|tu-MÓ-rôu
+yesterday|IÉS-têr-dêi
+again|a-GUÉN
+still|stíl
+too|tú
+become|bi-KÂM
+put|pút
+mean|mín
+keep|kíp
+let|lét
+begin|bi-GUÍN
+seem|sím
+hold|rôuld
+sit|sít
+stand|sténd
+lose|lúz
+lead|líd
+watch|uátch
+follow|FÁ-lôu
+stop|stáp
+speak|spík
+spend|spénd
+grow|grôu
+walk|uók
+win|uín
+teach|títch
+offer|Ó-fêr
+remember|ri-MÉM-bêr
+love|lâv
+buy|bái
+build|bíld
+stay|stêi
+fall|fól
+cut|kât
+sell|sél
+decide|di-SÁID
+eat|ít
+drink|drínk
+sleep|slíp
+drive|dráiv
+forget|fâr-GUÉT
+choose|tchúz
+break|brêik
+cook|kúk
+study|STÂ-di
+visit|VÍ-zit
+plan|plén
+finish|FÍ-nich`).map(([w,p])=>[w,p]));
+const CLS={v:'verbo',n:'substantivo',a:'adjetivo',adv:'advérbio',p:'pronome',prep:'preposição',c:'conjunção',d:'determinante',aux:'auxiliar'};
+
+const VERBS=lines(`be|was/were|been|ser, estar|at the office
+have|had|had|ter|a meeting
+do|did|done|fazer|her homework
+say|said|said|dizer|hello to everyone
+go|went|gone|ir|to the gym
+get|got|got/gotten|receber, conseguir|a lot of emails
+make|made|made|fazer|coffee for the team
+know|knew|known|saber, conhecer|the answer
+think|thought|thought|pensar|about the project
+take|took|taken|pegar, levar|the bus to work
+see|saw|seen|ver|her friends
+come|came|come|vir|to the office
+want|wanted|wanted|querer|a new job
+look|looked|looked|olhar|at the report
+use|used|used|usar|the new system
+find|found|found|encontrar|the solution
+give|gave|given|dar|good advice
+tell|told|told|contar|a story
+work|worked|worked|trabalhar|from home
+call|called|called|ligar|her mother
+try|tried|tried|tentar|a new recipe
+ask|asked|asked|perguntar|many questions
+need|needed|needed|precisar|more time
+feel|felt|felt|sentir|tired
+become|became|become|tornar-se|a manager
+leave|left|left|sair, deixar|home early
+put|put|put|colocar|the keys on the table
+mean|meant|meant|querer dizer|it
+keep|kept|kept|manter|the door open
+let|let|let|deixar|the kids play
+begin|began|begun|começar|the meeting on time
+seem|seemed|seemed|parecer|happy
+help|helped|helped|ajudar|her colleagues
+talk|talked|talked|conversar|to the client
+start|started|started|começar|work at nine
+show|showed|shown|mostrar|the results
+hear|heard|heard|ouvir|the news
+play|played|played|jogar, tocar|the guitar
+run|ran|run|correr|in the park
+move|moved|moved|mudar-se|to a new city
+like|liked|liked|gostar|the new design
+live|lived|lived|morar|in São Paulo
+believe|believed|believed|acreditar|in the team
+hold|held|held|segurar|the baby
+bring|brought|brought|trazer|lunch from home
+write|wrote|written|escrever|a report
+sit|sat|sat|sentar|next to the window
+stand|stood|stood|ficar em pé|in line
+lose|lost|lost|perder|her keys
+pay|paid|paid|pagar|the bills
+meet|met|met|conhecer, encontrar|new people
+learn|learned|learned|aprender|English
+change|changed|changed|mudar|the plan
+lead|led|led|liderar|the team
+understand|understood|understood|entender|the problem
+watch|watched|watched|assistir|a movie
+follow|followed|followed|seguir|the instructions
+stop|stopped|stopped|parar|the car
+speak|spoke|spoken|falar|English
+read|read|read|ler|the news
+spend|spent|spent|gastar, passar|a lot of money
+grow|grew|grown|cultivar, crescer|vegetables
+open|opened|opened|abrir|the store
+walk|walked|walked|caminhar|to work
+win|won|won|ganhar|the game
+teach|taught|taught|ensinar|math
+offer|offered|offered|oferecer|help
+remember|remembered|remembered|lembrar|the password
+love|loved|loved|amar|her job
+buy|bought|bought|comprar|groceries
+wait|waited|waited|esperar|for the bus
+send|sent|sent|enviar|an email
+build|built|built|construir|websites
+stay|stayed|stayed|ficar|at home
+fall|fell|fallen|cair|asleep early
+cut|cut|cut|cortar|the bread
+sell|sold|sold|vender|cars
+decide|decided|decided|decidir|quickly
+eat|ate|eaten|comer|salad
+drink|drank|drunk|beber|coffee
+sleep|slept|slept|dormir|eight hours
+drive|drove|driven|dirigir|to work
+forget|forgot|forgotten|esquecer|her password
+choose|chose|chosen|escolher|the blue one
+break|broke|broken|quebrar|the rules
+cook|cooked|cooked|cozinhar|dinner
+study|studied|studied|estudar|English
+visit|visited|visited|visitar|her parents
+plan|planned|planned|planejar|the trip
+finish|finished|finished|terminar|the report`);
+
+const ED=lines(`worked|t|trabalhou|I worked late yesterday.
+helped|t|ajudou|She helped me with the report.
+watched|t|assistiu|We watched a great movie.
+asked|t|perguntou|He asked a good question.
+looked|t|olhou|They looked at the chart.
+talked|t|conversou|We talked about the project.
+walked|t|caminhou|I walked to the office.
+stopped|t|parou|The bus stopped here.
+finished|t|terminou|She finished the presentation.
+liked|t|gostou|I liked your idea.
+missed|t|perdeu, sentiu falta|I missed the train.
+washed|t|lavou|He washed the dishes.
+cooked|t|cozinhou|My father cooked dinner.
+danced|t|dançou|They danced all night.
+fixed|t|consertou|The team fixed the bug.
+laughed|t|riu|Everyone laughed at the joke.
+hoped|t|esperou (ter esperança)|We hoped for good news.
+played|d|jogou, tocou|The kids played outside.
+called|d|ligou|I called my mother.
+opened|d|abriu|She opened the door.
+cleaned|d|limpou|We cleaned the kitchen.
+lived|d|morou|They lived in Rio for years.
+loved|d|amou|I loved the food.
+moved|d|mudou-se|He moved to Canada.
+changed|d|mudou|The company changed its logo.
+tried|d|tentou|I tried a new restaurant.
+studied|d|estudou|She studied all weekend.
+listened|d|ouviu|We listened to music.
+stayed|d|ficou|I stayed at home.
+arrived|d|chegou|The package arrived today.
+learned|d|aprendeu|We learned a lot.
+answered|d|respondeu|He answered the email.
+happened|d|aconteceu|What happened at the meeting?
+remembered|d|lembrou|I remembered her name.
+closed|d|fechou|They closed the store early.
+wanted|id|quis|I wanted to help.
+needed|id|precisou|We needed more time.
+started|id|começou|The meeting started late.
+decided|id|decidiu|She decided to stay.
+waited|id|esperou|They waited for an hour.
+visited|id|visitou|We visited our friends.
+added|id|adicionou|I added a new slide.
+ended|id|terminou|The movie ended at ten.
+created|id|criou|He created a new account.
+expected|id|esperava|Nobody expected that.
+invited|id|convidou|She invited me to the party.
+painted|id|pintou|They painted the house.
+tested|id|testou|We tested the system.
+attended|id|participou|I attended the conference.
+reported|id|relatou|She reported the problem.
+counted|id|contou|He counted the money.`);
+Object.assign(PRON,Object.fromEntries(lines(`worked|uârkt
+helped|rélpt
+watched|uátcht
+asked|éskt
+looked|lúkt
+talked|tókt
+walked|uókt
+stopped|stápt
+finished|FÍ-nicht
+liked|láikt
+missed|míst
+washed|uácht
+cooked|kúkt
+danced|dénst
+fixed|fíkst
+laughed|léft
+hoped|rôupt
+played|plêid
+called|kóld
+opened|ÔU-pend
+cleaned|klínd
+lived|lívd
+loved|lâvd
+moved|múvd
+changed|tchêindjd
+tried|tráid
+studied|STÂ-did
+listened|LÍ-send
+stayed|stêid
+arrived|a-RÁIVD
+learned|lârnd
+answered|ÉN-sêrd
+happened|RÉ-pend
+remembered|ri-MÉM-bêrd
+closed|klôuzd
+wanted|UÁN-tid
+needed|NÍ-did
+started|STÁR-tid
+decided|di-SÁI-did
+waited|UÊI-tid
+visited|VÍ-zi-tid
+added|É-did
+ended|ÉN-did
+created|kri-ÊI-tid
+expected|eks-PÉK-tid
+invited|in-VÁI-tid
+painted|PÊIN-tid
+tested|TÉS-tid
+attended|a-TÉN-did
+reported|ri-PÓR-tid
+counted|KÁUN-tid`)));
+
+const DECKS={
+trabalho:['Trabalho',lines(`Could you share your screen, please?|Você poderia compartilhar sua tela, por favor?
+Can you hear me well?|Você está me ouvindo bem?
+Let's schedule a meeting for next week.|Vamos marcar uma reunião para a semana que vem.
+I'll send you the report by Friday.|Vou te enviar o relatório até sexta.
+Sorry, could you repeat that?|Desculpe, você poderia repetir?
+I agree with your point.|Concordo com o seu ponto.
+What is the deadline for this task?|Qual é o prazo desta tarefa?
+I'm working on it right now.|Estou trabalhando nisso agora.
+Let me check and get back to you.|Deixa eu verificar e te retorno.
+Thanks for your help today.|Obrigado pela sua ajuda hoje.
+Can we move the meeting to tomorrow?|Podemos passar a reunião para amanhã?
+I have a question about the project.|Tenho uma pergunta sobre o projeto.
+The client approved the proposal.|O cliente aprovou a proposta.
+I think we are on the right track.|Acho que estamos no caminho certo.
+Let's keep in touch.|Vamos manter contato.`)],
+dia:['Dia a dia',lines(`How was your weekend?|Como foi seu fim de semana?
+I'm going to the supermarket.|Estou indo ao supermercado.
+What do you want for dinner?|O que você quer para o jantar?
+I usually wake up at seven.|Eu geralmente acordo às sete.
+It's raining a lot today.|Está chovendo muito hoje.
+I'm sorry, I'm a little late.|Desculpe, estou um pouco atrasado.
+Do you want to grab a coffee?|Quer tomar um café?
+I don't have time right now.|Não tenho tempo agora.
+My favorite food is pizza.|Minha comida favorita é pizza.
+See you tomorrow!|Até amanhã!
+Where do you live?|Onde você mora?
+I like to read before bed.|Gosto de ler antes de dormir.`)],
+viagem:['Viagem',lines(`Where is the nearest subway station?|Onde fica a estação de metrô mais próxima?
+I would like to check in, please.|Eu gostaria de fazer o check-in, por favor.
+How much does this cost?|Quanto custa isto?
+Can I have the bill, please?|Pode me trazer a conta, por favor?
+I have a reservation under my name.|Tenho uma reserva no meu nome.
+Is breakfast included?|O café da manhã está incluído?
+Could you call a taxi for me?|Você poderia chamar um táxi para mim?
+What time does the store close?|Que horas a loja fecha?`)],
+ed:['Frases com -ED',ED.map(e=>[e[3],'Passado de “'+e[0]+'” ('+e[2]+'), som /'+(e[1]==='id'?'ɪd':e[1])+'/ · fala-se '+PRON[e[0]]])]
+};
+
+/* ---------- PROGRESSO ---------- */
+const KEY='ingles-pratica-v1';
+let store={};try{store=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+function showStats(){const on=store.day===today(),n=on?store.n||0:0,ok=on?store.ok||0:0;$('#stats').textContent=n?`Hoje: ${ok} acertos em ${n}`:'Hoje: nenhum exercício ainda'}
+function score(ok){if(store.day!==today()){store.day=today();store.ok=0;store.n=0}store.n++;if(ok)store.ok++;save();showStats()}
+showStats();
+
+/* ---------- ÁUDIO ---------- */
+let rate=store.slow?0.75:1,tts=null,dict=null;
+function setSpeed(slow){rate=slow?0.75:1;store.slow=slow;save();$('#sp1').setAttribute('aria-pressed',!slow);$('#sp2').setAttribute('aria-pressed',slow)}
+setSpeed(!!store.slow);
+$('#sp1').onclick=()=>setSpeed(false);$('#sp2').onclick=()=>setSpeed(true);
+function synth(text){const s=window.speechSynthesis;if(!s)return;s.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=rate===1?0.95:0.7;const vs=s.getVoices();const v=vs.find(v=>/^en[-_]US/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang));if(v)u.voice=v;s.speak(u)}
+function say(text){if(tts){tts.speak(text,{language:'en',rate}).catch(e=>{const c=e&&e.code;if(c==='not_granted'){tts=null;synth(text)}else if(c!=='viewer_stopped'&&c!=='busy')synth(text)})}else synth(text)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b){e.stopPropagation();e.preventDefault();say(b.dataset.say)}},true);
+
+/* ---------- MICROFONE ---------- */
+let micH=null;
+function setupDict(d){dict=d;document.body.classList.add('hasmic');$('#edvhelp').style.display='block';
+  d.onPartial(({text})=>micH&&micH.partial&&micH.partial(text));
+  d.onFinal(({text})=>micH&&micH.final&&micH.final(text));
+  d.onState(({state,reason})=>{if(state==='idle'&&micH){const h=micH;micH=null;h.btn&&h.btn.classList.remove('on');h.end&&h.end(reason)}});
+}
+function listen(h,btn){if(!dict)return;if(micH){dict.stop().catch(()=>{});return}
+  micH=h;h.btn=btn;btn.classList.add('on');
+  dict.start().catch(e=>{const c=e&&e.code;if(micH===h){micH=null;btn.classList.remove('on')}
+    if(c==='not_granted'){document.body.classList.remove('hasmic');dict=null}
+    h.err&&h.err(c)})}
+const stopMic=()=>{if(dict&&micH)dict.stop().catch(()=>{})};
+if(window.claude&&window.claude.use){
+  window.claude.use('tts').then(t=>{if(t)tts=t}).catch(()=>{});
+  window.claude.use('dictation').then(d=>{if(d)setupDict(d)}).catch(()=>{});
+}
+
+/* ---------- COMPARAÇÃO ---------- */
+const CONTR={"i'm":"i am","you're":"you are","we're":"we are","they're":"they are","it's":"it is","that's":"that is","what's":"what is","he's":"he is","she's":"she is","there's":"there is","don't":"do not","doesn't":"does not","didn't":"did not","can't":"can not","cannot":"can not","won't":"will not","i'll":"i will","you'll":"you will","we'll":"we will","she'll":"she will","he'll":"he will","let's":"let us","isn't":"is not","aren't":"are not","wasn't":"was not","weren't":"were not","i'd":"i would","i've":"i have","okay":"ok"};
+const NUM={'1':'one','2':'two','3':'three','4':'four','5':'five','6':'six','7':'seven','8':'eight','9':'nine','10':'ten','11':'eleven','12':'twelve'};
+function toks(s){return String(s).toLowerCase().replace(/[’‘]/g,"'").replace(/[^a-z0-9' ]+/g,' ').split(/\s+/).filter(Boolean).flatMap(x=>(CONTR[x]||x).split(' ')).map(x=>NUM[x]||x.replace(/'/g,'')).filter(Boolean)}
+function align(a,b){const n=a.length,m=b.length,L=Array.from({length:n+1},()=>new Array(m+1).fill(0));
+  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=a[i]===b[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+  const ma=new Array(n).fill(false),mb=new Array(m).fill(false);let i=0,j=0;
+  while(i<n&&j<m){if(a[i]===b[j]){ma[i]=mb[j]=true;i++;j++}else if(L[i+1][j]>=L[i][j+1])i++;else j++}
+  return{ma,mb,score:n?L[0][0]/Math.max(n,m*0.85):0}}
+function marked(sentence,ma,cls='r'){let k=0;return sentence.split(/\s+/).map(w=>{const n=toks(w).length;const ok=ma.slice(k,k+n).every(Boolean);k+=n;return`<span class="${ok?'g':cls}">${esc(w)}</span>`}).join(' ')}
+function compare(target,said){const a=toks(target),b=toks(said),r=align(a,b);return{...r,score:Math.min(1,r.score),html:marked(target,r.ma),said:marked(said,r.mb,'r')}}
+
+/* ---------- ABAS ---------- */
+const TABS=['palavras','verbos','ed','fala','escrita'];
+function route(){const h=location.hash.slice(1),t=TABS.includes(h)?h:'palavras';
+  for(const b of $$('[role=tab]'))b.setAttribute('aria-selected',b.dataset.tab===t);
+  for(const s of $$('main > section'))s.hidden=s.id!=='v-'+t;stopMic()}
+for(const b of $$('[role=tab]'))b.onclick=()=>{try{location.hash=b.dataset.tab}catch(e){}route();if(scrollY>0)scrollTo(0,0)};
+addEventListener('hashchange',route);
+function segInit(id,fn){const g=$(id);g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;for(const x of g.children)x.setAttribute('aria-pressed',x===b);fn(b)})}
+
+/* ---------- PALAVRAS ---------- */
+let wf='all';
+function renderWords(){const q=$('#wq').value.trim().toLowerCase();
+  const list=WORDS.filter(([en,c,pt])=>(wf==='all'||(wf==='o'?!['v','n','a','adv'].includes(c):c===wf))&&(!q||en.toLowerCase().includes(q)||pt.toLowerCase().includes(q)));
+  $('#wcount').textContent=list.length+(list.length===1?' palavra':' palavras');
+  $('#wgrid').innerHTML=list.length?list.map(([en,c,pt,ex])=>`<article class="w"><div class="wh"><b>${esc(en)}</b>${PRON[en]?`<span class="pr" title="Pronúncia aproximada">${esc(PRON[en])}</span>`:''}${spkBtn(en)}</div><p class="pt">${esc(pt)}<span class="tag">${CLS[c]}</span></p><p class="ex"><span>${esc(ex)}</span>${spkBtn(ex,1)}</p></article>`).join(''):'<p class="empty">Nenhuma palavra encontrada.</p>'}
+$('#wq').addEventListener('input',renderWords);
+segInit('#wf',b=>{wf=b.dataset.f;renderWords()});
+$('#whide').onchange=e=>$('#wgrid').classList.toggle('quiz',e.target.checked);
+$('#wgrid').addEventListener('click',e=>{const c=e.target.closest('.w');if(c&&$('#wgrid').classList.contains('quiz'))c.classList.toggle('show')});
+renderWords();
+
+/* ---------- VERBOS ---------- */
+const DBL=new Set(['stop','plan']);
+const regPast=b=>b.endsWith('e')?b+'d':/[^aeiou]y$/.test(b)?b.slice(0,-1)+'ied':DBL.has(b)?b+b.slice(-1)+'ed':b+'ed';
+const isReg=v=>v[1]===regPast(v[0]);
+const s3=b=>b==='have'?'has':b==='be'?'is':/(s|sh|ch|x|z|o)$/.test(b)?b+'es':/[^aeiou]y$/.test(b)?b.slice(0,-1)+'ies':b+'s';
+function sentences(v){const[b,p,,,c]=v;
+  if(b==='be')return[['Presente',`She is ${c}.`,`She isn't ${c}.`,`Is she ${c}?`],['Passado',`She was ${c}.`,`She wasn't ${c}.`,`Was she ${c}?`],['Futuro',`She will be ${c}.`,`She won't be ${c}.`,`Will she be ${c}?`]];
+  const P=p.split('/')[0];
+  return[['Presente',`She ${s3(b)} ${c}.`,`She doesn't ${b} ${c}.`,`Does she ${b} ${c}?`],['Passado',`She ${P} ${c}.`,`She didn't ${b} ${c}.`,`Did she ${b} ${c}?`],['Futuro',`She will ${b} ${c}.`,`She won't ${b} ${c}.`,`Will she ${b} ${c}?`]]}
+let vf='all',vOpen=null;
+function renderVerbs(){const q=$('#vqs').value.trim().toLowerCase();
+  const list=VERBS.filter(v=>(vf==='all'||(vf==='reg')===isReg(v))&&(!q||v[0].includes(q)||v[3].toLowerCase().includes(q)||v[1].includes(q)));
+  $('#vt tbody').innerHTML=list.map(v=>{const[b,p,pp,pt]=v,r=isReg(v);
+    const pres=b==='be'?'am · is · are':`${b} · ${s3(b)}`;
+    const row=`<tr class="v" data-b="${esc(b)}" tabindex="0" aria-expanded="${vOpen===b}"><td class="b">${esc(b)}${r?'':'<span class="irr">irregular</span>'}${PRON[b]?`<span class="pr vp">${esc(PRON[b])}</span>`:''}</td><td>${esc(pt)}</td><td>${esc(pres)}</td><td>${esc(p.replace('/',' / '))}</td><td>${esc(pp.replace('/',' / '))}</td><td>will ${esc(b)}</td><td>${spkBtn(`${b}. ${p.split('/')[0]}. ${pp.split('/')[0]}.`,1)}</td></tr>`;
+    if(vOpen!==b)return row;
+    return row+`<tr><td class="det" colspan="7" data-l=""><div class="ex3">${sentences(v).map(([t,...s])=>`<div><h4>${t}</h4>${s.map(x=>`<p><span>${esc(x)}</span>${spkBtn(x,1)}</p>`).join('')}</div>`).join('')}</div></td></tr>`}).join('')||'<tr><td colspan="7" data-l="" class="empty">Nenhum verbo encontrado.</td></tr>'}
+$('#vt tbody').addEventListener('click',e=>{const r=e.target.closest('tr.v');if(!r)return;vOpen=vOpen===r.dataset.b?null:r.dataset.b;renderVerbs()});
+$('#vt tbody').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('tr.v')){vOpen=vOpen===e.target.dataset.b?null:e.target.dataset.b;renderVerbs();const r=$(`tr.v[data-b="${vOpen||e.target.dataset.b}"]`);r&&r.focus()}});
+$('#vqs').addEventListener('input',renderVerbs);
+segInit('#vf',b=>{vf=b.dataset.f;renderVerbs()});
+renderVerbs();
+
+let vq=null,vqDone=false;
+const KINDS=[['past','Passado'],['pp','Particípio'],['s3','Presente com he/she/it']];
+function vqNew(){const only=$('#vqirr').checked,pool=VERBS.filter(v=>!only||!isReg(v)),v=pick(pool),k=pick(KINDS);vq={v,k:k[0]};vqDone=false;
+  $('#vqq').innerHTML=`${k[1]} de <b>${esc(v[0])}</b> <span>(${esc(v[3])})</span>`;$('#vqa').value='';$('#vqr').textContent=''}
+function vqAns(){const v=vq.v;return vq.k==='past'?v[1].split('/'):vq.k==='pp'?v[2].split('/'):[s3(v[0])]}
+function vqCheck(txt){const a=toks(txt).pop()||'';if(!a){$('#vqr').textContent='Escreva ou fale uma resposta.';return}
+  const ans=vqAns(),ok=ans.includes(a);if(!vqDone)score(ok);vqDone=true;
+  $('#vqr').innerHTML=(ok?'Correto! ':`Ainda não. Você respondeu “${esc(a)}”. A resposta é `)+`<b>${esc(ans.join(' / '))}</b> `+spkBtn(ans[0],1);say(ans[0])}
+$('#vqf').addEventListener('submit',e=>{e.preventDefault();vqCheck($('#vqa').value)});
+$('#vqnext').onclick=()=>{vqNew();$('#vqa').focus()};
+$('#vqirr').onchange=vqNew;
+$('#vqmic').onclick=e=>listen({partial:t=>{$('#vqa').value=t},final:t=>{$('#vqa').value=t;vqCheck(t);stopMic()}},e.currentTarget);
+vqNew();
+
+/* ---------- REGRA DO -ED ---------- */
+const CAT={t:['/t/','ct','Depois de sons surdos, em que a garganta não vibra: p, k, f, s, sh, ch, x.'],d:['/d/','cd','Depois de vogais e de sons sonoros, em que a garganta vibra: b, g, v, z, l, m, n, r.'],id:['/ɪd/','cid','Quando o verbo termina em som de t ou d. Ganha uma sílaba a mais.']};
+$('#rules').innerHTML=Object.entries(CAT).map(([k,[s,c,txt]])=>`<div class="rule ${c}"><div class="snd">${s}</div><p>${txt}</p><div class="chips">${ED.filter(e=>e[1]===k).map(e=>`<button type="button" class="chip" data-say="${e[0]}" title="${esc(e[2])}">${e[0]}<span class="pr cp">${esc(PRON[e[0]]||'')}</span>${IC.spk}</button>`).join('')}</div></div>`).join('');
+
+let edMode='w',items=[],sel=null,checked=false;
+function edNew(){const per=c=>shuffle(ED.filter(x=>x[1]===c)).slice(0,3);
+  items=shuffle([...per('t'),...per('d'),...per('id')]).map((x,i)=>({i,w:x[0],cat:x[1],s:x[3],at:null}));sel=0;checked=false;$('#edres').textContent='';$('#edheard').textContent='';edRender()}
+const lab=it=>edMode==='w'?esc(it.w):esc(it.s).replace(new RegExp('\\b'+it.w+'\\b','i'),m=>`<mark>${m}</mark>`);
+function card(it){const st=checked&&it.at?(it.at===it.cat?' ok':' bad'):'';
+  return`<div class="edc${sel===it.i&&!checked?' sel':''}${st}" draggable="${!checked}" data-i="${it.i}" tabindex="0"><span>${lab(it)}${checked&&PRON[it.w]?` <em class="pr cp">${esc(PRON[it.w])}</em>`:''}</span>${checked&&it.at&&it.at!==it.cat?`<small>${CAT[it.cat][0]}</small>`:''}${spkBtn(edMode==='w'?it.w:it.s,1)}</div>`}
+function edRender(){$('#pool').innerHTML=items.filter(x=>!x.at).map(card).join('');
+  for(const z of $$('.zone')){z.querySelectorAll('.edc').forEach(n=>n.remove());z.insertAdjacentHTML('beforeend',items.filter(x=>x.at===z.dataset.col).map(card).join(''))}
+  $('#edboard').classList.toggle('picking',sel!==null&&!checked)}
+function place(i,col){const it=items[i];if(!it||checked)return;it.at=col||null;const nx=items.find(x=>!x.at);sel=nx?nx.i:null;edRender()}
+const board=$('#edboard');
+board.addEventListener('click',e=>{if(checked)return;const c=e.target.closest('.edc');
+  if(c){const i=+c.dataset.i;if(sel!==null&&sel!==i&&items[i].at&&!items[sel].at){place(sel,items[i].at);return}else sel=i;edRender();const n=board.querySelector(`.edc[data-i="${i}"]`);n&&n.focus();return}
+  const z=e.target.closest('.zone,#pool');if(z&&sel!==null)place(sel,z.dataset.col)});
+board.addEventListener('keydown',e=>{const c=e.target.closest('.edc');if(!c||checked)return;const i=+c.dataset.i;
+  const col={'1':'t','2':'d','3':'id','0':''}[e.key];
+  if(col!==undefined){e.preventDefault();place(i,col);const n=board.querySelector(`.edc[data-i="${sel}"]`);n&&n.focus()}
+  else if(e.key==='Enter'||e.key===' '){e.preventDefault();sel=i;edRender();board.querySelector(`.edc[data-i="${i}"]`).focus()}});
+board.addEventListener('dragstart',e=>{const c=e.target.closest('.edc');if(!c)return;e.dataTransfer.setData('text/plain',c.dataset.i);e.dataTransfer.effectAllowed='move'});
+board.addEventListener('dragover',e=>{const z=e.target.closest('.zone,#pool');if(!z)return;e.preventDefault();$$('.over').forEach(x=>x!==z&&x.classList.remove('over'));z.classList.add('over')});
+board.addEventListener('dragleave',e=>{const z=e.target.closest('.zone,#pool');if(z&&!z.contains(e.relatedTarget))z.classList.remove('over')});
+board.addEventListener('drop',e=>{const z=e.target.closest('.zone,#pool');if(!z)return;e.preventDefault();z.classList.remove('over');const i=e.dataTransfer.getData('text/plain');if(i!=='')place(+i,z.dataset.col)});
+$('#edcheck').onclick=()=>{const done=items.filter(x=>x.at);if(!done.length){$('#edres').textContent='Coloque pelo menos um cartão em uma coluna.';return}
+  if(!checked)done.forEach(x=>score(x.at===x.cat));checked=true;stopMic();edRender();
+  const ok=done.filter(x=>x.at===x.cat).length;
+  $('#edres').textContent=`${ok} de ${items.length} corretas${done.length<items.length?` (${items.length-done.length} sem resposta)`:''}. ${ok===items.length?'Perfeito!':'Os errados mostram a coluna certa. Clique no alto-falante para ouvir.'}`};
+$('#ednew').onclick=edNew;
+segInit('#edm',b=>{edMode=b.dataset.m;edRender()});
+function parseCat(t){const s=' '+t.toLowerCase().replace(/[^a-z0-9êéáíàçãõ ]/g,' ').replace(/\s+/g,' ').trim()+' ';
+  if(/ (i ?d|ide|idea|eyed|ied|aid|three|3|tres|três|i dee|i de|i dê) /.test(s))return'id';
+  if(/ (t|tea|tee|ti|te|tê|one|1|um) /.test(s))return't';
+  if(/ (d|dee|de|dê|di|the|two|2|dois|day) /.test(s))return'd';return null}
+$('#edmic').onclick=e=>{if(checked)edNew();if(sel===null){const nx=items.find(x=>!x.at);sel=nx?nx.i:null;edRender()}
+  listen({partial:t=>{$('#edheard').textContent='Ouvindo: '+t},
+    final:t=>{const c=parseCat(t);if(c&&sel!==null){const w=items[sel].w;place(sel,c);$('#edheard').textContent=`“${t}” → ${w} em ${CAT[c][0]}`}else $('#edheard').textContent=`Não entendi “${t}”. Diga T, D ou I D.`;
+      if(!items.some(x=>!x.at)){stopMic();$('#edcheck').click()}},
+    err:()=>{$('#edheard').textContent='Não foi possível usar o microfone.'}},e.currentTarget)};
+edNew();
+
+/* ---------- FALA ---------- */
+let fDeck='trabalho',fList=[],fi=0;
+$('#fd').innerHTML=Object.entries(DECKS).map(([k,[n]],i)=>`<button type="button" data-d="${k}" aria-pressed="${i===0}">${n}</button>`).join('');
+function fLoad(){fList=shuffle(DECKS[fDeck][1]);fi=0;fShow()}
+function fShow(){const[en,pt]=fList[fi];$('#fphr').textContent=en;$('#fpt').textContent=pt;$('#fcount').textContent=`Frase ${fi+1} de ${fList.length}`;
+  $('#fres').innerHTML='<h3>Seu resultado</h3><p class="muted" style="margin:0">Clique em Falar, leia a frase e clique de novo para terminar (ou aguarde: paramos sozinhos após uma pausa).</p>'}
+function fResult(said){const t=fList[fi][0];if(!said.trim()){$('#fres').innerHTML='<h3>Seu resultado</h3><p class="muted">Não ouvi nada. Tente de novo, mais perto do microfone.</p>';return}
+  const r=compare(t,said),pc=Math.round(r.score*100),ok=pc>=80;score(ok);
+  $('#fres').innerHTML=`<h3>Seu resultado</h3><div class="verdict">${pc}% ${pc===100?'· Perfeito!':ok?'· Muito bem!':pc>=50?'· Quase lá':'· Tente de novo'}</div><div class="bar"><i style="width:${pc}%"></i></div><div class="words">${r.html}</div><p class="said">Reconhecido: “${esc(said)}”</p><p class="muted" style="margin:0">Em vermelho: palavras que não foram reconhecidas. Ouça de novo e repita.</p>`}
+segInit('#fd',b=>{fDeck=b.dataset.d;stopMic();fLoad()});
+$('#fsay').onclick=()=>say(fList[fi][0]);
+$('#fnext').onclick=()=>{stopMic();fi=(fi+1)%fList.length;fShow()};
+$('#fmic').onclick=e=>{let acc='',tm;const live=t=>{$('#fres').innerHTML=`<h3>Ouvindo…</h3><div class="words">${esc(t)}</div>`};
+  listen({partial:t=>{clearTimeout(tm);live((acc+' '+t).trim())},final:t=>{acc=(acc+' '+t).trim();live(acc);clearTimeout(tm);tm=setTimeout(stopMic,1400)},
+    end:()=>{clearTimeout(tm);fResult(acc)},err:()=>{$('#fres').innerHTML='<h3>Seu resultado</h3><p class="muted">Não foi possível usar o microfone.</p>'}},e.currentTarget)};
+fLoad();
+
+/* ---------- ESCRITA ---------- */
+let eMode='dit',eDeck='trabalho',eList=[],ei=0,eDone=false;
+$('#ed').innerHTML=['trabalho','dia','viagem'].map((k,i)=>`<button type="button" data-d="${k}" aria-pressed="${i===0}">${DECKS[k][0]}</button>`).join('');
+function eLoad(){eList=shuffle(DECKS[eDeck][1]);ei=0;eShow()}
+function eShow(){const[en,pt]=eList[ei];eDone=false;$('#ecount').textContent=`Frase ${ei+1} de ${eList.length}`;$('#ea').value='';$('#ehintout').textContent='';
+  $('#eprompt').innerHTML=eMode==='dit'?`<div class="row" style="margin-bottom:16px"><button class="btn dark" type="button" data-say="${esc(en)}">${IC.spk} Ouvir a frase</button></div><p class="muted">Ouça quantas vezes quiser. Use “Devagar” no topo da página.</p>`:`<p class="big">${esc(pt)}</p><p class="muted">Escreva em inglês.</p>`;
+  $('#eres').innerHTML='<h3>Correção</h3><p class="muted" style="margin:0">Enter verifica. Shift + Enter quebra a linha. Pontuação e maiúsculas não contam.</p>'}
+function eCheck(){const ans=$('#ea').value.trim();if(!ans){$('#ea').focus();return}const t=eList[ei][0],r=compare(t,ans),pc=Math.round(r.score*100),ok=pc===100;
+  if(!eDone)score(ok);eDone=true;
+  $('#eres').innerHTML=`<h3>Correção</h3><div class="verdict">${ok?'Correto!':pc>=70?`Quase: ${pc}%`:`${pc}% de acerto`}</div><div class="bar"><i style="width:${pc}%"></i></div><p class="muted" style="margin:0">Resposta ${eMode==='tra'?'modelo':'certa'}:</p><div class="words">${r.html} ${spkBtn(t,1)}</div><p class="said">Você escreveu: ${r.said}</p>${eMode==='tra'&&!ok?'<p class="muted" style="margin:0">Na tradução, outras formas também podem estar certas. Compare com a resposta modelo.</p>':''}`}
+$('#ef').addEventListener('submit',e=>{e.preventDefault();eCheck()});
+$('#ea').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();eCheck()}});
+$('#ehint').onclick=()=>{$('#ehintout').textContent=eList[ei][0].split(' ').map(w=>w.replace(/[A-Za-z']/g,(c,k)=>k===0?c:'_')).join(' ')};
+$('#enext').onclick=()=>{stopMic();ei=(ei+1)%eList.length;eShow()};
+$('#emic').onclick=e=>{const base=$('#ea').value.trim();let acc='';
+  listen({partial:t=>{$('#ea').value=(base+' '+acc+' '+t).trim()},final:t=>{acc=(acc+' '+t).trim();$('#ea').value=(base+' '+acc).trim()},err:()=>{}},e.currentTarget)};
+segInit('#em',b=>{eMode=b.dataset.m;eShow()});
+segInit('#ed',b=>{eDeck=b.dataset.d;eLoad()});
+eLoad();
+
+route();
+}
+</script>
+</body>
+</html>

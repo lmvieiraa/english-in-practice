@@ -1,0 +1,29 @@
+# Inglês na prática
+
+App de uma página para estudar inglês praticando: ouvindo, falando e escrevendo. Cada tópico fica em uma aba própria.
+
+## Abas
+
+- **Palavras**: cerca de 190 das palavras mais comuns do inglês, com tradução, classe gramatical, frase de exemplo, áudio e pronúncia aproximada escrita em português (ex.: *what* → uát). Tem busca, filtro por classe e o modo "Esconder tradução" para se testar.
+- **Verbos e tempos**: as regras do presente simples, do passado simples e do futuro com *will* (afirmativa, negativa e pergunta) e uma tabela com cerca de 90 verbos comuns (base, 3ª pessoa, passado, particípio e futuro). Ao clicar em um verbo aparecem frases de exemplo com áudio. Inclui um treino rápido ("Qual o passado de *buy*?").
+- **Regra do -ED**: os três sons do -ed (/t/, /d/, /ɪd/) com a explicação, a pronúncia aproximada e um exercício de colocar palavras ou frases na coluna certa, arrastando, clicando ou respondendo por voz.
+- **Fala**: você ouve uma frase, fala e vê quais palavras foram reconhecidas, com nota em porcentagem. Há frases de trabalho, dia a dia, viagem e frases com -ED.
+- **Escrita**: ditado (ouça e escreva) e tradução (português → inglês), com correção palavra por palavra.
+
+## Como usar
+
+O app é um único arquivo: `index.html`. Abra-o em qualquer navegador.
+
+- **Áudio:** usa a voz do Claude quando o app está aberto no claude.ai. Fora dele, usa a voz em inglês do próprio navegador.
+- **Respostas por voz:** só funcionam na versão do app aberta no claude.ai, usando o Chrome, o Edge ou o app Claude para desktop. Fora disso, os botões de microfone ficam escondidos e o resto continua funcionando.
+- **Progresso:** o contador de acertos do dia fica salvo só no navegador de cada pessoa.
+
+## Editar o conteúdo
+
+Palavras, verbos, palavras com -ED, frases e pronúncias ficam em listas no próprio `index.html`, uma por linha e com campos separados por `|`:
+
+- `WORDS`: `palavra|classe|tradução|frase de exemplo`
+- `PRON`: `palavra|pronúncia aproximada`
+- `VERBS`: `base|passado|particípio|tradução|complemento da frase de exemplo`
+- `ED`: `palavra no passado|t, d ou id|tradução|frase`
+- `DECKS`: `frase em inglês|tradução`
