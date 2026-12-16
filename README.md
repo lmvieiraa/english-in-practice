@@ -15,7 +15,7 @@ App de uma página para estudar inglês praticando: ouvindo, falando e escrevend
 O app é um único arquivo: `index.html`. Abra-o em qualquer navegador.
 
 - **Áudio:** usa a voz do Claude quando o app está aberto no claude.ai. Fora dele, usa a voz em inglês do próprio navegador.
-- **Respostas por voz:** só funcionam na versão do app aberta no claude.ai, usando o Chrome, o Edge ou o app Claude para desktop. Fora disso, os botões de microfone ficam escondidos e o resto continua funcionando.
+- **Respostas por voz:** no claude.ai, usam o reconhecimento de fala do Claude (Chrome, Edge ou app Claude para desktop). Fora do Claude, usam o reconhecimento de fala do próprio navegador, que existe no Chrome e no Edge e pede permissão para o microfone na primeira vez. Em navegadores sem esse recurso, como o Firefox, os botões de microfone ficam escondidos e o resto continua funcionando.
 - **Progresso:** o contador de acertos do dia fica salvo só no navegador de cada pessoa.
 
 ## Editar o conteúdo

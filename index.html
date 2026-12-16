@@ -257,7 +257,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;padding-
         <button class="btn" type="button" id="vqnext">Próximo</button>
       </form>
       <div id="vqr" aria-live="polite"></div>
-      <p class="nomic">Responder por voz funciona no Chrome, no Edge ou no app Claude para desktop.</p>
+      <p class="nomic">Responder por voz funciona no Chrome, no Edge ou no app Claude para desktop, com o microfone liberado no navegador.</p>
     </div>
 
     <div class="row" style="margin-bottom:12px">
@@ -307,7 +307,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;padding-
       <button class="btn mic" type="button" id="edmic">MIC Responder por voz</button>
       <span id="edheard" aria-live="polite"></span>
     </div>
-    <p class="nomic">Responder por voz funciona no Chrome, no Edge ou no app Claude para desktop.</p>
+    <p class="nomic">Responder por voz funciona no Chrome, no Edge ou no app Claude para desktop, com o microfone liberado no navegador.</p>
     <p class="muted mic" style="display:none" id="edvhelp">Por voz: o cartão destacado é a vez. Diga “T”, “D” ou “I D” (ou “one”, “two”, “three”).</p>
     <div id="edres" aria-live="polite"></div>
   </section>
@@ -327,7 +327,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;padding-
           <button class="btn main mic" type="button" id="fmic">MIC Falar</button>
           <button class="btn" type="button" id="fnext">Próxima</button>
         </div>
-        <p class="nomic">O reconhecimento de fala funciona no Chrome, no Edge ou no app Claude para desktop. Aqui você ainda pode ouvir e repetir.</p>
+        <p class="nomic">O reconhecimento de fala funciona no Chrome, no Edge ou no app Claude para desktop, com o microfone liberado no navegador. Aqui você ainda pode ouvir e repetir.</p>
       </div>
       <div class="card res" id="fres" aria-live="polite">
         <h3>Seu resultado</h3>
@@ -1074,10 +1074,24 @@ function listen(h,btn){if(!dict)return;if(micH){dict.stop().catch(()=>{});return
     if(c==='not_granted'){document.body.classList.remove('hasmic');dict=null}
     h.err&&h.err(c)})}
 const stopMic=()=>{if(dict&&micH)dict.stop().catch(()=>{})};
+const MICERR='Não foi possível usar o microfone. Confira se o navegador tem permissão para usá-lo (ícone na barra de endereço) e tente de novo.';
+/* Fora do Claude: reconhecimento de fala do próprio navegador (Chrome, Edge), com a mesma interface */
+function nativeDict(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return null;
+  let rec=null,P=()=>{},F=()=>{},S=()=>{},stopRes=null;
+  return{onPartial(f){P=f},onFinal(f){F=f},onState(f){S=f},
+    start(){return new Promise((res,rej)=>{try{
+      const r=new SR();rec=r;r.lang='en-US';r.interimResults=true;r.continuous=true;r.maxAlternatives=1;
+      let reason='stopped',started=false;
+      r.onstart=()=>{started=true;S({state:'listening'});res()};
+      r.onresult=e=>{let interim='';for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i];if(x.isFinal)F({text:x[0].transcript.trim()});else interim+=x[0].transcript}if(interim.trim())P({text:interim.trim()})};
+      r.onerror=e=>{reason=e.error;if(!started)rej({code:e.error==='not-allowed'||e.error==='service-not-allowed'?'not_granted':e.error})};
+      r.onend=()=>{if(rec===r)rec=null;S({state:'idle',reason});if(stopRes){stopRes();stopRes=null}};
+      r.start()}catch(err){rec=null;rej({code:'failed'})}})},
+    stop(){return new Promise(ok=>{if(!rec)return ok();stopRes=ok;try{rec.stop()}catch(e){ok()}})}}}
 if(window.claude&&window.claude.use){
   window.claude.use('tts').then(t=>{if(t)tts=t}).catch(()=>{});
   window.claude.use('dictation').then(d=>{if(d)setupDict(d)}).catch(()=>{});
-}
+}else{const n=nativeDict();if(n)setupDict(n)}
 
 /* ---------- COMPARAÇÃO ---------- */
 const CONTR={"i'm":"i am","you're":"you are","we're":"we are","they're":"they are","it's":"it is","that's":"that is","what's":"what is","he's":"he is","she's":"she is","there's":"there is","don't":"do not","doesn't":"does not","didn't":"did not","can't":"can not","cannot":"can not","won't":"will not","i'll":"i will","you'll":"you will","we'll":"we will","she'll":"she will","he'll":"he will","let's":"let us","isn't":"is not","aren't":"are not","wasn't":"was not","weren't":"were not","i'd":"i would","i've":"i have","okay":"ok"};
@@ -1189,7 +1203,7 @@ $('#edmic').onclick=e=>{if(checked)edNew();if(sel===null){const nx=items.find(x=
   listen({partial:t=>{$('#edheard').textContent='Ouvindo: '+t},
     final:t=>{const c=parseCat(t);if(c&&sel!==null){const w=items[sel].w;place(sel,c);$('#edheard').textContent=`“${t}” → ${w} em ${CAT[c][0]}`}else $('#edheard').textContent=`Não entendi “${t}”. Diga T, D ou I D.`;
       if(!items.some(x=>!x.at)){stopMic();$('#edcheck').click()}},
-    err:()=>{$('#edheard').textContent='Não foi possível usar o microfone.'}},e.currentTarget)};
+    err:()=>{$('#edheard').textContent=MICERR}},e.currentTarget)};
 edNew();
 
 /* ---------- FALA ---------- */
@@ -1206,7 +1220,7 @@ $('#fsay').onclick=()=>say(fList[fi][0]);
 $('#fnext').onclick=()=>{stopMic();fi=(fi+1)%fList.length;fShow()};
 $('#fmic').onclick=e=>{let acc='',tm;const live=t=>{$('#fres').innerHTML=`<h3>Ouvindo…</h3><div class="words">${esc(t)}</div>`};
   listen({partial:t=>{clearTimeout(tm);live((acc+' '+t).trim())},final:t=>{acc=(acc+' '+t).trim();live(acc);clearTimeout(tm);tm=setTimeout(stopMic,1400)},
-    end:()=>{clearTimeout(tm);fResult(acc)},err:()=>{$('#fres').innerHTML='<h3>Seu resultado</h3><p class="muted">Não foi possível usar o microfone.</p>'}},e.currentTarget)};
+    end:()=>{clearTimeout(tm);fResult(acc)},err:()=>{$('#fres').innerHTML='<h3>Seu resultado</h3><p class="muted">'+MICERR+'</p>'}},e.currentTarget)};
 fLoad();
 
 /* ---------- ESCRITA ---------- */
