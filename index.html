@@ -169,6 +169,9 @@ td.det{background:var(--card);padding:16px}
 .bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--ok);width:0}
 .said{color:var(--mut);font-size:15px}
+.ans{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.ans-t{font-size:18px;line-height:1.55;margin:16px 0 8px;padding:14px 16px;border-left:3px solid var(--acc2);background:var(--bg);border-radius:0 8px 8px 0}
+.ans-n{font-size:14px;margin:0 0 12px}
 .verdict{font-weight:700;font-size:18px}
 .hint{font-family:Inter,Arial,sans-serif;font-size:20px;letter-spacing:.04em;color:var(--mut)}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);width:max-content;max-width:min(560px,calc(100% - 32px));background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:14px;font-size:15px;z-index:9;box-shadow:0 8px 30px rgba(0,0,0,.25);cursor:pointer}
@@ -332,7 +335,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;padding-
   <!-- FALA -->
   <section id="v-fala" hidden>
     <h2>Prática de fala</h2>
-    <p class="lead">Ouça a frase, fale em voz alta e veja quais palavras foram reconhecidas. Use “Devagar” no topo para ouvir com calma.</p>
+    <p class="lead">Ouça a frase, fale em voz alta e veja quais palavras foram reconhecidas. Use “Devagar” no topo para ouvir com calma. Em “Entrevista”, responda às perguntas mais comuns e veja uma resposta sugerida.</p>
     <div class="seg" id="fd" role="group" aria-label="Conjunto de frases"></div>
     <div class="stage">
       <div class="card">
@@ -343,6 +346,14 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;padding-
           <button class="btn dark" type="button" id="fsay">SPK Ouvir</button>
           <button class="btn main mic" type="button" id="fmic">MIC Falar</button>
           <button class="btn" type="button" id="fnext">Próxima</button>
+        </div>
+        <div class="ans" id="fans" hidden>
+          <button class="btn" type="button" id="fshow" aria-expanded="false" aria-controls="fansbox">Ver resposta sugerida</button>
+          <div id="fansbox" hidden>
+            <p class="ans-t" id="fanst"></p>
+            <p class="muted ans-n">Resposta de exemplo: adapte com a sua experiência, seus projetos e suas ferramentas.</p>
+            <button class="btn" type="button" id="fsayans">SPK Ouvir resposta</button>
+          </div>
         </div>
         <p class="nomic">O reconhecimento de fala funciona no Chrome, no Edge ou no app Claude para desktop, com o microfone liberado no navegador. Aqui você ainda pode ouvir e repetir.</p>
       </div>
@@ -1037,7 +1048,67 @@ Can we move the meeting to tomorrow?|Podemos passar a reunião para amanhã?
 I have a question about the project.|Tenho uma pergunta sobre o projeto.
 The client approved the proposal.|O cliente aprovou a proposta.
 I think we are on the right track.|Acho que estamos no caminho certo.
-Let's keep in touch.|Vamos manter contato.`)],
+Let's keep in touch.|Vamos manter contato.
+Good morning, everyone. Let's get started.|Bom dia a todos. Vamos começar.
+Can everyone see my screen?|Todos estão vendo a minha tela?
+You're on mute.|Você está no mudo.
+Sorry, I was on mute.|Desculpe, eu estava no mudo.
+Your connection is a bit unstable.|Sua conexão está um pouco instável.
+Let's go over the agenda for today.|Vamos repassar a pauta de hoje.
+I'll share the link in the chat.|Vou mandar o link no chat.
+Could you send me the meeting notes?|Você poderia me enviar as anotações da reunião?
+I'm almost done with the dashboard.|Estou quase terminando o dashboard.
+The numbers don't match the source system.|Os números não batem com o sistema de origem.
+I found an error in the data.|Encontrei um erro nos dados.
+I need access to the database.|Preciso de acesso ao banco de dados.
+Let me walk you through the results.|Deixa eu te mostrar os resultados passo a passo.
+Here are the main insights.|Aqui estão os principais insights.
+Do you have any questions so far?|Vocês têm alguma pergunta até aqui?
+That's a good question.|Essa é uma boa pergunta.
+I'm not sure, but I'll find out.|Não tenho certeza, mas vou descobrir.
+Can we take a step back?|Podemos dar um passo atrás?
+What are the next steps?|Quais são os próximos passos?
+I'll take care of that.|Eu cuido disso.
+I'm blocked on this task.|Estou travado nesta tarefa.
+Could you review my pull request?|Você poderia revisar meu pull request?
+The deadline is too tight.|O prazo está muito apertado.
+Let's sync up tomorrow morning.|Vamos alinhar amanhã de manhã.
+Thanks, everyone. Have a great day!|Obrigado a todos. Tenham um ótimo dia!`)],
+entrevista:['Entrevista',lines(`Tell me about yourself.|Fale sobre você.|I'm a data consultant at Indicium, a data and AI consultancy in Brazil. I help clients turn their data into clear answers, from building the data model to creating the dashboards that executives use. I enjoy working close to the business and making sure every number is right. Now I'm looking for a role where I can work on high impact projects with a global team.
+Tell me about a project you worked on.|Fale sobre um projeto em que você trabalhou.|In one project, the client had sales data in different systems and nobody trusted the reports. I mapped the sources, built a single data model and created a dashboard with the main revenue metrics. In the end, the leadership team used it in every monthly meeting, and they stopped arguing about which number was correct.
+What did you build?|O que você construiu?|I built the data pipeline, the data model and the dashboards. First, I cleaned and joined the data from the CRM and the finance system. Then I created the metrics with clear definitions. Finally, I built a Power BI report for the executives and wrote documentation so the client team could maintain it.
+How did you check the data?|Como você validou os dados?|I compared my totals with the source systems and with the official finance reports. I also checked duplicates, missing values and dates out of range. When something looked strange, I picked a few records and followed them from the source to the final report.
+What did you do when the numbers were different?|O que você fez quando os números eram diferentes?|First, I tried to find where the difference started, step by step, from the source to the report. Usually it was a different definition, a filter or a duplicated record. Then I explained the reason to the client, we agreed on one definition, and I documented it so the problem didn't come back.
+What did you do with Power BI?|O que você fez com o Power BI?|I built reports and dashboards for business users and executives. I created the data model, wrote DAX measures and set up refresh and access rules. I always try to keep the report simple, with a few clear metrics on the first page and the details on the next pages.
+How do you use AI tools at work?|Como você usa ferramentas de IA no trabalho?|I use AI tools every day. They help me write and review SQL, document data models, summarize long documents and prepare the first draft of a presentation. But I always check the output, because I'm responsible for the final result.
+Why do you want to work at Lean Layer?|Por que você quer trabalhar na Lean Layer?|I like that Lean Layer works on high stakes problems with private equity sponsors and executives. It's a great place to combine data skills with business strategy. I also like the culture of ownership and learning fast, because that's how I like to work.
+What do you know about Lean Layer?|O que você sabe sobre a Lean Layer?|Lean Layer is a RevOps agency, highly rated on G2. The Special Projects team works with private equity sponsors and portfolio company executives. They help them understand what is happening in the business, what the data says and what the board should decide.
+What is RevOps?|O que é RevOps?|RevOps means revenue operations. It connects sales, marketing and customer success around the same data, processes and tools. The goal is to make revenue more predictable and help the company grow in an efficient way.
+Have you worked with private equity companies?|Você já trabalhou com empresas de private equity?|Not directly, but I have worked with companies under pressure to show growth and clear results. I understand that private equity sponsors care about revenue, margins and reliable reporting for the board. I'm excited to learn more about this world, and I learn fast.
+How do you turn an ambiguous question into a clear answer?|Como você transforma uma pergunta vaga em uma resposta clara?|I start by asking what decision the person needs to make. Then I break the question into smaller questions that the data can answer. I share a first version early, get feedback and improve it until the answer is clear and useful.
+Tell me about a time you presented to executives.|Fale sobre uma vez em que você apresentou para executivos.|I presented the results of a revenue dashboard to the leadership team of a client. I started with the main message in one slide, then showed the numbers behind it. They asked hard questions, and I answered with data. After the meeting, they used the dashboard to plan the next quarter.
+Tell me about a time you disagreed with a senior stakeholder.|Fale sobre uma vez em que você discordou de um gestor sênior.|A director wanted to show a metric that, in my opinion, was misleading. I didn't just say no. I showed the data and explained the risk with an example. We agreed on a better metric, and the director thanked me later because the board asked exactly about that point.
+How do you make sure your numbers are correct?|Como você garante que seus números estão corretos?|I reconcile the totals with the source systems, I test the edge cases and I ask someone to review my work. I also write down the definition of each metric. If I'm not sure about a number, I say it clearly instead of guessing.
+Tell me about a time you found an error before the client did.|Fale sobre uma vez em que você encontrou um erro antes do cliente.|Before a delivery, I noticed that the revenue in my report was a little higher than in the finance report. I investigated and found duplicated invoices in the source data. I fixed it, told the client what happened and added a test so it couldn't happen again.
+Tell me about a time you learned a new tool quickly.|Fale sobre uma vez em que você aprendeu uma ferramenta nova rapidamente.|In one project, the client used a tool I had never worked with. I read the documentation, followed some tutorials and built a small test in the first days. In about two weeks I was delivering with it, and I used AI tools to speed up my learning.
+How do you handle changing priorities?|Como você lida com mudanças de prioridade?|I stay calm and focus on what matters most for the client. When priorities change, I check the impact on the deadlines and tell the team right away. I keep a clear list of tasks, so it's easy to adjust the plan.
+Tell me about a deliverable you owned from start to finish.|Fale sobre uma entrega da qual você foi responsável do início ao fim.|I owned a dashboard project from the first meeting to the final training. I collected the requirements, built the data model, created the report and presented it to the client. I also wrote the documentation and trained the users, so they could work without me.
+How do you explain technical results to non-technical people?|Como você explica resultados técnicos para pessoas não técnicas?|I start with the answer, not with the method. I use simple words, one main number and a clear chart. If they want more details, I explain the method after that, with examples from their own business.
+What data tools have you used?|Que ferramentas de dados você já usou?|I use SQL every day. I have worked with Power BI for dashboards, with dbt to transform data and with cloud data warehouses. I also use Python for analysis and AI tools to work faster.
+Have you worked with Salesforce or HubSpot data?|Você já trabalhou com dados do Salesforce ou do HubSpot?|Yes, I have worked with CRM data, like accounts, opportunities and pipeline stages. I know that CRM data is often messy, so I always check duplicates, missing fields and the history of each opportunity before building any metric.
+How do you build a dashboard that executives actually use?|Como você constrói um dashboard que os executivos realmente usam?|I talk to the executives first and ask which decisions they need to make. Then I show only the few metrics that support those decisions. I keep the design simple, I make sure the numbers match finance, and I get feedback in the first week.
+How do you handle feedback?|Como você lida com feedback?|I see feedback as a gift. I listen, ask questions to understand it and apply it in the next version. I like when people can see the feedback in my work right away.
+What do you do when you are blocked?|O que você faz quando está travado?|I try to solve it for a short time, and if I can't, I flag it the same day. I explain the problem, what I have already tried and what I need. Raising a blocker early is much better than missing a deadline.
+How would you build a revenue data model?|Como você construiria um modelo de dados de receita?|I would start with the questions the business needs to answer. Then I would bring the data from the CRM, billing and finance systems into one model, with clear definitions for bookings, revenue and churn. Finally, I would test the totals against finance before anyone uses it.
+How do you leave a client self-sufficient?|Como você deixa um cliente independente?|I involve the client team from the beginning. I write simple documentation, record short videos and run training sessions. At the end, I make sure they can update and maintain the work without me.
+Tell me about a mistake you made.|Fale sobre um erro que você cometeu.|Early in my career, I sent a report without checking one filter, and one number was wrong. The client noticed it. I apologized, fixed it quickly and created a checklist that I still use before every delivery. Since then, I always review my work with fresh eyes.
+What are your strengths?|Quais são seus pontos fortes?|I learn fast, I pay attention to details and I communicate clearly. I can work on the technical side, with SQL and data models, and also on the business side, explaining what the numbers mean.
+What is your biggest weakness?|Qual é seu maior ponto fraco?|Sometimes I spend too much time trying to make something perfect. Now I share an early version sooner, get feedback and improve it step by step. This helps me deliver faster without losing quality.
+Why are you looking for a new job?|Por que você está procurando um novo emprego?|I have learned a lot in my current company, and I'm grateful for that. Now I want a new challenge, with international clients and projects that have a direct impact on business decisions.
+Where do you see yourself in five years?|Onde você se vê daqui a cinco anos?|I see myself as a senior consultant, leading important projects and helping executives make better decisions with data. I also want to help newer people on the team grow.
+Why should we hire you?|Por que deveríamos contratar você?|Because I combine strong data skills with a business mindset. I own my work from start to finish, I check every number and I learn new tools fast. I'm also used to working with clients and explaining complex results in a simple way.
+Are you comfortable working remotely with a US team?|Você se sente confortável trabalhando remotamente com um time dos EUA?|Yes, I already work remotely and I'm used to online meetings and written communication. The time difference between Brazil and New York is small, so it's easy to overlap working hours.
+Do you have any questions for us?|Você tem alguma pergunta para nós?|Yes, thank you. What does a typical first month look like in this role? And how do you measure success for a consultant in the Special Projects team?`)],
 dia:['Dia a dia',lines(`How was your weekend?|Como foi seu fim de semana?
 I'm going to the supermarket.|Estou indo ao supermercado.
 What do you want for dinner?|O que você quer para o jantar?
@@ -1049,7 +1120,30 @@ I don't have time right now.|Não tenho tempo agora.
 My favorite food is pizza.|Minha comida favorita é pizza.
 See you tomorrow!|Até amanhã!
 Where do you live?|Onde você mora?
-I like to read before bed.|Gosto de ler antes de dormir.`)],
+I like to read before bed.|Gosto de ler antes de dormir.
+What do you do for a living?|Com o que você trabalha?
+I work from home three days a week.|Trabalho de casa três dias por semana.
+How long have you lived here?|Há quanto tempo você mora aqui?
+I'm really tired today.|Estou muito cansado hoje.
+Let's order some food.|Vamos pedir comida.
+Can you help me with this?|Você pode me ajudar com isso?
+I'll call you later.|Te ligo mais tarde.
+What are you doing this weekend?|O que você vai fazer neste fim de semana?
+I went to the gym this morning.|Fui à academia hoje de manhã.
+I'm learning English every day.|Estou aprendendo inglês todos os dias.
+Could you speak more slowly, please?|Você poderia falar mais devagar, por favor?
+What does this word mean?|O que esta palavra significa?
+How do you say this in English?|Como se diz isso em inglês?
+I have two brothers and a sister.|Tenho dois irmãos e uma irmã.
+My birthday is in October.|Meu aniversário é em outubro.
+I watched a great movie last night.|Assisti a um ótimo filme ontem à noite.
+The traffic was terrible today.|O trânsito estava horrível hoje.
+I need to go to the doctor.|Preciso ir ao médico.
+Don't worry about it.|Não se preocupe com isso.
+That sounds like a great idea.|Parece uma ótima ideia.
+I'm looking forward to the holidays.|Estou ansioso pelas férias.
+Happy birthday! I hope you have a great day.|Feliz aniversário! Espero que você tenha um ótimo dia.
+Take care and see you soon.|Se cuida e até breve.`)],
 viagem:['Viagem',lines(`Where is the nearest subway station?|Onde fica a estação de metrô mais próxima?
 I would like to check in, please.|Eu gostaria de fazer o check-in, por favor.
 How much does this cost?|Quanto custa isto?
@@ -1057,7 +1151,29 @@ Can I have the bill, please?|Pode me trazer a conta, por favor?
 I have a reservation under my name.|Tenho uma reserva no meu nome.
 Is breakfast included?|O café da manhã está incluído?
 Could you call a taxi for me?|Você poderia chamar um táxi para mim?
-What time does the store close?|Que horas a loja fecha?`)],
+What time does the store close?|Que horas a loja fecha?
+Where is the gate for this flight?|Onde fica o portão deste voo?
+My flight was delayed.|Meu voo atrasou.
+I lost my luggage.|Perdi minha bagagem.
+I'm here on vacation.|Estou aqui de férias.
+I'm staying for two weeks.|Vou ficar duas semanas.
+Can I pay by credit card?|Posso pagar com cartão de crédito?
+Do you have a table for two?|Vocês têm uma mesa para dois?
+I would like a glass of water, please.|Eu gostaria de um copo de água, por favor.
+What do you recommend?|O que você recomenda?
+Is there a pharmacy near here?|Tem uma farmácia aqui perto?
+How do I get to the city center?|Como eu chego ao centro da cidade?
+Is it far from here?|É longe daqui?
+Can you show me on the map?|Você pode me mostrar no mapa?
+What is the Wi-Fi password?|Qual é a senha do Wi-Fi?
+What time is check-out?|Que horas é o check-out?
+Could I have a late check-out?|Eu poderia fazer o check-out mais tarde?
+The air conditioning is not working.|O ar-condicionado não está funcionando.
+I would like to rent a car.|Eu gostaria de alugar um carro.
+A round-trip ticket, please.|Uma passagem de ida e volta, por favor.
+Excuse me, is this seat taken?|Com licença, este lugar está ocupado?
+Could you take a picture of us?|Você poderia tirar uma foto nossa?
+Thank you, you've been very helpful.|Obrigado, você ajudou muito.`)],
 ed:['Frases com -ED',ED.map(e=>[e[3],'Passado de “'+e[0]+'” ('+e[2]+'), som /'+(e[1]==='id'?'ɪd':e[1])+'/ · fala-se '+PRON[e[0]]])]
 };
 
@@ -1284,16 +1400,27 @@ edNew();
 let fDeck='trabalho',fList=[],fi=0;
 $('#fd').innerHTML=Object.entries(DECKS).map(([k,[n]],i)=>`<button type="button" data-d="${k}" aria-pressed="${i===0}">${n}</button>`).join('');
 function fLoad(){fList=shuffle(DECKS[fDeck][1]);fi=0;fShow()}
-function fShow(){const[en,pt]=fList[fi];$('#fphr').textContent=en;$('#fpt').textContent=pt;$('#fcount').textContent=`Frase ${fi+1} de ${fList.length}`;
-  $('#fres').innerHTML='<h3>Seu resultado</h3><p class="muted" style="margin:0">Clique em Falar, leia a frase e clique de novo para terminar (ou aguarde: paramos sozinhos após uma pausa).</p>'}
-function fResult(said){const t=fList[fi][0];if(!said.trim()){$('#fres').innerHTML='<h3>Seu resultado</h3><p class="muted">Não ouvi nada. Tente de novo, mais perto do microfone.</p>';return}
-  const r=compare(t,said),pc=Math.round(r.score*100),ok=pc>=80;score(ok);
-  $('#fres').innerHTML=`<h3>Seu resultado</h3><div class="verdict">${pc}% ${pc===100?'· Perfeito!':ok?'· Muito bem!':pc>=50?'· Quase lá':'· Tente de novo'}</div><div class="bar"><i style="width:${pc}%"></i></div><div class="words">${r.html}</div><p class="said">Reconhecido: “${esc(said)}”</p><p class="muted" style="margin:0">Em vermelho: palavras que não foram reconhecidas. Ouça de novo e repita.</p>`}
+/* Entrevista: cada item tem uma resposta sugerida, escondida até clicar no botão */
+const fAns=()=>fList[fi][2]||'',fOpen=()=>!$('#fansbox').hidden;
+function fShowAns(open){$('#fansbox').hidden=!open;$('#fshow').setAttribute('aria-expanded',open);$('#fshow').textContent=open?'Esconder resposta':'Ver resposta sugerida'}
+function fShow(){const[en,pt,ans]=fList[fi];$('#fphr').textContent=en;$('#fpt').textContent=pt;
+  $('#fcount').textContent=`${ans?'Pergunta':'Frase'} ${fi+1} de ${fList.length}`;
+  $('#fans').hidden=!ans;$('#fanst').textContent=ans||'';fShowAns(false);
+  $('#fres').innerHTML='<h3>Seu resultado</h3><p class="muted" style="margin:0">'+(ans
+    ?'Ouça a pergunta e responda em voz alta, com suas palavras: clique em Falar e de novo para terminar. Para treinar a resposta sugerida, abra-a e leia em voz alta: aí mostramos a porcentagem.'
+    :'Clique em Falar, leia a frase e clique de novo para terminar (ou aguarde: paramos sozinhos após uma pausa).')+'</p>'}
+function fResult(said){const ans=fAns();if(!said.trim()){$('#fres').innerHTML='<h3>Seu resultado</h3><p class="muted">Não ouvi nada. Tente de novo, mais perto do microfone.</p>';return}
+  if(ans&&!fOpen()){const n=toks(said).length;
+    $('#fres').innerHTML=`<h3>Sua resposta</h3><div class="verdict">${n} ${n===1?'palavra':'palavras'}</div><p class="said" style="font-size:18px;color:var(--ink)">“${esc(said)}”</p><p class="muted" style="margin:0">Releia o que foi reconhecido: palavras estranhas costumam indicar pronúncia a melhorar. Depois abra a resposta sugerida para comparar.</p>`;return}
+  const t=ans||fList[fi][0],r=compare(t,said),pc=Math.round(r.score*100),ok=pc>=80;score(ok);
+  $('#fres').innerHTML=`<h3>Seu resultado</h3><div class="verdict">${pc}% ${pc===100?'· Perfeito!':ok?'· Muito bem!':pc>=50?'· Quase lá':'· Tente de novo'}</div><div class="bar"><i style="width:${pc}%"></i></div><div class="words">${r.html}</div><p class="said">Reconhecido: “${esc(said)}”</p><p class="muted" style="margin:0">Em vermelho: palavras ${ans?'da resposta sugerida ':''}que não foram reconhecidas. Ouça de novo e repita.</p>`}
+$('#fshow').onclick=()=>fShowAns(!fOpen());
+$('#fsayans').onclick=()=>say(fAns());
 segInit('#fd',b=>{fDeck=b.dataset.d;stopMic();fLoad()});
 $('#fsay').onclick=()=>say(fList[fi][0]);
 $('#fnext').onclick=()=>{stopMic();fi=(fi+1)%fList.length;fShow()};
 $('#fmic').onclick=e=>{let acc='',tm;const live=t=>{$('#fres').innerHTML=`<h3>Ouvindo…</h3><div class="words">${esc(t)}</div>`};
-  listen({partial:t=>{clearTimeout(tm);live((acc+' '+t).trim())},final:t=>{acc=(acc+' '+t).trim();live(acc);clearTimeout(tm);tm=setTimeout(stopMic,1400)},
+  listen({partial:t=>{clearTimeout(tm);live((acc+' '+t).trim())},final:t=>{acc=(acc+' '+t).trim();live(acc);clearTimeout(tm);tm=setTimeout(stopMic,fAns()?3500:1400)},
     end:()=>{clearTimeout(tm);fResult(acc)},err:()=>{$('#fres').innerHTML='<h3>Seu resultado</h3><p class="muted">'+MICERR+'</p>'}},e.currentTarget)};
 fLoad();
 
