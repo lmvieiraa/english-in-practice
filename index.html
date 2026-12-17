@@ -4,25 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Inglês na prática</title>
-<meta name="claude:search" content="App para estudar inglês praticando: vocabulário das palavras mais comuns, com pronúncia aproximada escrita em português (como “uát” para what), verbos no presente, passado e futuro, e a pronúncia do -ED (/t/, /d/, /ɪd/). Cada tópico tem sua aba, com áudio das palavras e frases, exercícios de arrastar para colunas, ditado, tradução e respostas por voz. Parece um caderno de exercícios interativo, com faixa vermelha no topo e abas.">
+<meta name="claude:search" content="App para estudar inglês praticando: vocabulário das palavras mais comuns, com pronúncia aproximada escrita em português (como “uát” para what), verbos no presente, passado e futuro, e a pronúncia do -ED (/t/, /d/, /ɪd/). Cada tópico tem sua aba, com áudio das palavras e frases, exercícios de arrastar para colunas, ditado, tradução e respostas por voz. Parece um caderno de exercícios interativo, em azul-escuro e branco, com seletor de voz, modo claro e escuro e abas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#131418);--ink:light-dark(#16181d,#f1efe9);--mut:light-dark(#5b5f6b,#a9acb6);--line:light-dark(#e7e3db,#2c2e36);--card:light-dark(#f7f5f0,#1c1e24);--hd:light-dark(#15171d,#f3f1ec);--hdink:light-dark(#ffffff,#15171d);--hdmut:light-dark(#c9ccd4,#4b4f5a);--hdsoft:light-dark(rgba(255,255,255,.12),rgba(21,23,29,.08));--hdhov:light-dark(rgba(255,255,255,.22),rgba(21,23,29,.15));--hi:#ffd23f;--t:light-dark(#d93a26,#ff7a66);--d:light-dark(#2752e0,#7f9cff);--id:light-dark(#a87300,#f2b928);--ok:light-dark(#127a45,#4fd18b);--bad:light-dark(#c62828,#ff7b7b)}
+/* Cores da marca Indicium: Dark Blue #1c1d2f, White, Vibrant Blue #3a58ee, Atlantic Blue #699bfb, Lavender #dedaf4, Teal #aae2e5 */
+:root{color-scheme:light dark;--mono:'Roboto Mono','Courier New',monospace;--bg:light-dark(#ffffff,#1c1d2f);--ink:light-dark(#1c1d2f,#ffffff);--mut:light-dark(#5d6079,#b9bbd6);--line:light-dark(#dedaf4,#363958);--card:light-dark(#f5f4fc,#26283f);--acc:#3a58ee;--acc2:light-dark(#3a58ee,#699bfb);--hd:light-dark(#1c1d2f,#ffffff);--hd2:light-dark(#2d3b98,#dedaf4);--hdink:light-dark(#ffffff,#1c1d2f);--hdmut:light-dark(#c3c6e2,#4a4d6e);--hdhl:light-dark(#699bfb,#3a58ee);--hdsoft:light-dark(rgba(255,255,255,.12),rgba(28,29,47,.08));--hdhov:light-dark(rgba(255,255,255,.22),rgba(28,29,47,.15));--hi:#699bfb;--mark:#aae2e5;--t:light-dark(#d93a26,#ff7a66);--d:light-dark(#3a58ee,#699bfb);--id:light-dark(#a87300,#f2b928);--ok:light-dark(#127a45,#4fd18b);--bad:light-dark(#c62828,#ff7b7b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.05;margin:0}
+h1,h2,h3{font-family:Inter,Arial,sans-serif;font-weight:700;line-height:1.05;margin:0;letter-spacing:-.01em}
+h1 em{font-style:normal;color:var(--hdhl)}
 h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:8px}
 h3{font-size:20px}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--hi);outline-offset:2px}
 .wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
-header{background:var(--hd);color:var(--hdink)}
-header::before{content:"";display:block;height:5px;background:linear-gradient(90deg,var(--t) 0 33.34%,var(--d) 0 66.67%,var(--id) 0)}
+header{background:linear-gradient(100deg,var(--hd) 40%,var(--hd2));color:var(--hdink)}
 header .wrap{position:relative}
 header .top{padding-right:56px}
 header p{color:var(--hdmut)}
@@ -34,12 +35,13 @@ header .wrap{padding-top:clamp(20px,3vw,36px)}
 header h1{font-size:clamp(34px,5vw,52px)}
 header p{margin:8px 0 0;max-width:60ch;opacity:.92}
 .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:14px}
+#stats,.speed button,nav button,.seg button,.btn,.tag,.irr,th,.count,.ex3 h4,.zone h3 small{font-family:var(--mono);letter-spacing:0}
 #stats{background:var(--hdsoft);padding:8px 12px;border-radius:999px}
 .speed{display:flex;background:var(--hdsoft);border-radius:999px;padding:3px}
 .speed button{border:0;background:none;color:var(--hdink);padding:8px 14px;border-radius:999px;min-height:38px}
 .speed button[aria-pressed=true]{background:var(--hdink);color:var(--hd)}
 #voice{background:var(--hdsoft);color:var(--hdink);border:0;border-radius:999px;min-height:44px;padding:8px 12px;font-size:16px;max-width:min(260px,100%);cursor:pointer}
-#voice option,#voice optgroup{color:#16181d;background:#fff}
+#voice option,#voice optgroup{color:#1c1d2f;background:#fff}
 nav{display:flex;gap:4px;margin-top:22px;overflow-x:auto;scrollbar-width:none}
 nav button{flex:none;border:0;background:var(--hdsoft);color:var(--hdink);padding:12px 18px;border-radius:12px 12px 0 0;font-weight:600;min-height:48px}
 nav button:hover{background:var(--hdhov)}
@@ -50,7 +52,8 @@ main section{padding-block:clamp(24px,3.5vw,48px)}
 .seg{display:inline-flex;flex-wrap:wrap;gap:6px}
 .seg button,.btn{border:1.5px solid var(--line);background:var(--bg);padding:9px 16px;border-radius:999px;min-height:44px;font-weight:500}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.btn.main{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:600}
+.btn.main{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.btn.main:hover{border-color:var(--acc);filter:brightness(1.08)}
 .btn.dark{background:var(--card);border-color:var(--line);color:var(--ink);font-weight:600}
 .btn:hover{border-color:var(--ink)}
 .btn svg,.ic svg{width:20px;height:20px;flex:none}
@@ -69,7 +72,7 @@ body.hasmic .nomic{display:none}
 input[type=search],input[type=text],textarea,select{font-size:16px;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 14px;min-height:44px}
 textarea{width:100%;resize:vertical;min-height:88px}
 label.chk{display:inline-flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}
-label.chk input{width:20px;height:20px;accent-color:var(--ink)}
+label.chk input{width:20px;height:20px;accent-color:var(--acc)}
 .muted{color:var(--mut);font-size:14px}
 
 /* Palavras */
@@ -77,7 +80,7 @@ label.chk input{width:20px;height:20px;accent-color:var(--ink)}
 .w{background:var(--card);border-radius:14px;padding:12px 8px 12px 16px;cursor:default}
 .wh{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;padding-right:44px;position:relative}
 .wh .ic{position:absolute;right:0;top:-6px}
-.wh b{font-family:Outfit,sans-serif;font-size:24px;font-weight:600}
+.wh b{font-family:Inter,Arial,sans-serif;font-size:24px;font-weight:600}
 .pr{font:500 16px Inter,sans-serif;color:var(--d)}
 .pr.vp{display:block;font-size:14px;margin-top:2px}
 .tag{font-size:13px;color:var(--mut);margin-left:auto;font-weight:400}
@@ -95,13 +98,13 @@ label.chk input{width:20px;height:20px;accent-color:var(--ink)}
 .tense dt{color:var(--mut)}
 .tense dd{margin:0}
 .tense p{font-size:14px;color:var(--mut);margin:12px 0 0}
-code{font-family:inherit;background:light-dark(#fff1b8,#3a3210);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+code{font-family:inherit;background:light-dark(#e8ecfd,#30355e);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
 .quizbox{background:var(--ink);color:var(--bg);border-radius:18px;padding:20px;margin-bottom:28px;display:grid;gap:12px}
-.quizbox .q{font-size:clamp(20px,2.6vw,26px);font-family:Outfit,sans-serif}
+.quizbox .q{font-size:clamp(20px,2.6vw,26px);font-family:Inter,Arial,sans-serif}
 .quizbox .q span{opacity:.7;font-size:.8em}
 .quizbox input{background:var(--bg);color:var(--ink);border-color:transparent;width:min(100%,260px)}
 .quizbox .btn{border-color:rgba(127,127,127,.5);background:transparent;color:var(--bg)}
-.quizbox .btn.main{background:var(--bg);border-color:var(--bg);color:var(--ink)}
+.quizbox .btn.main{background:var(--acc);border-color:var(--acc);color:#fff}
 .quizbox label.chk input{accent-color:var(--bg)}
 .quizbox .nomic{color:inherit;opacity:.7}
 .quizbox label.chk{font-size:14px}
@@ -112,7 +115,7 @@ th{text-align:left;font-size:13px;color:var(--mut);font-weight:500;padding:8px 1
 td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
 tbody tr.v{cursor:pointer}
 tbody tr.v:hover{background:var(--card)}
-td.b{font-family:Outfit,sans-serif;font-size:19px;font-weight:600}
+td.b{font-family:Inter,Arial,sans-serif;font-size:19px;font-weight:600}
 .irr{display:inline-block;font-size:12px;font-weight:600;color:var(--t);margin-left:6px;font-family:Inter,sans-serif}
 td.det{background:var(--card);padding:16px}
 .ex3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
@@ -122,14 +125,14 @@ td.det{background:var(--card);padding:16px}
 /* ED */
 .rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px}
 .rule{border-radius:16px;padding:18px;background:var(--card);border-top:6px solid var(--c)}
-.rule .snd{font-family:Outfit,sans-serif;font-size:46px;font-weight:700;color:var(--c);line-height:1}
+.rule .snd{font-family:Inter,Arial,sans-serif;font-size:46px;font-weight:700;color:var(--c);line-height:1}
 .rule p{margin:8px 0 12px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 12px;font-size:15px;min-height:36px;display:inline-flex;align-items:center;gap:6px}
 .chip:hover{border-color:var(--c)}
 .chip svg{width:14px;height:14px;color:var(--mut)}
 .pr.cp{font-size:13px;font-style:normal}
-.tip{margin:16px 0 0;padding:14px 18px;border-left:5px solid var(--hi);background:light-dark(#fffbe6,#26230f);border-radius:0 12px 12px 0}
+.tip{margin:16px 0 0;padding:14px 18px;border-left:5px solid var(--acc2);background:light-dark(#f0eefb,#26283f);border-radius:0 12px 12px 0}
 .ct{--c:var(--t)}.cd{--c:var(--d)}.cid{--c:var(--id)}
 .exhead{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:end;margin:40px 0 14px}
 #pool{min-height:84px;border:2px dashed var(--line);border-radius:16px;padding:12px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
@@ -142,7 +145,7 @@ td.det{background:var(--card);padding:16px}
 .edc{background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:4px 2px 4px 12px;display:flex;align-items:center;gap:2px;cursor:grab;font-size:16px;box-shadow:0 1px 0 var(--line)}
 #pool .edc{flex:0 1 auto}
 .edc span{flex:1}
-.edc mark{background:var(--hi);color:#16181d;padding:0 2px;border-radius:3px}
+.edc mark{background:var(--mark);color:#1c1d2f;padding:0 2px;border-radius:3px}
 .edc.sel{border-color:var(--ink);box-shadow:0 0 0 3px var(--hi)}
 .edc.ok{border-color:var(--ok)}
 .edc.bad{border-color:var(--bad);background:light-dark(#fdecec,#2c1717)}
@@ -156,18 +159,18 @@ td.det{background:var(--card);padding:16px}
 .stage{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;margin-top:18px}
 @media(max-width:800px){.stage{grid-template-columns:minmax(0,1fr)}}
 .card{background:var(--card);border-radius:20px;padding:clamp(18px,3vw,30px)}
-.big{font-family:Outfit,sans-serif;font-size:clamp(26px,3.6vw,40px);line-height:1.15;margin:0 0 8px}
+.big{font-family:Inter,Arial,sans-serif;font-size:clamp(26px,3.6vw,40px);line-height:1.15;margin:0 0 8px}
 .card .pt{color:var(--mut);margin:0 0 20px;font-size:17px}
 .count{font-size:14px;color:var(--mut);margin-bottom:10px}
 .res{display:grid;gap:10px;align-content:start}
-.res .words{font-size:22px;font-family:Outfit,sans-serif;line-height:1.4}
+.res .words{font-size:22px;font-family:Inter,Arial,sans-serif;line-height:1.4}
 .words .g{color:var(--ok)}
 .words .r{color:var(--bad);text-decoration:underline wavy;text-underline-offset:4px}
 .bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--ok);width:0}
 .said{color:var(--mut);font-size:15px}
 .verdict{font-weight:700;font-size:18px}
-.hint{font-family:Outfit,sans-serif;font-size:20px;letter-spacing:.04em;color:var(--mut)}
+.hint{font-family:Inter,Arial,sans-serif;font-size:20px;letter-spacing:.04em;color:var(--mut)}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);width:max-content;max-width:min(560px,calc(100% - 32px));background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:14px;font-size:15px;z-index:9;box-shadow:0 8px 30px rgba(0,0,0,.25);cursor:pointer}
 #toast[hidden]{display:none}
 footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;padding-block:20px}
@@ -181,7 +184,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;padding-
     <button type="button" id="theme" aria-label="Mudar para modo escuro" title="Mudar para modo escuro"></button>
     <div class="top">
       <div>
-        <h1>Inglês na prática</h1>
+        <h1>Inglês na <em>prática</em></h1>
         <p>Vocabulário, verbos e pronúncia para treinar ouvindo, falando e escrevendo.</p>
       </div>
       <div class="tools">
