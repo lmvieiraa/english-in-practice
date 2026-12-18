@@ -7,7 +7,8 @@ App de uma página para estudar inglês praticando: ouvindo, falando e escrevend
 - **Palavras**: cerca de 190 das palavras mais comuns do inglês, com tradução, classe gramatical, frase de exemplo, áudio e pronúncia aproximada escrita em português (ex.: *what* → uát). Tem busca, filtro por classe e o modo "Esconder tradução" para se testar.
 - **Verbos e tempos**: as regras do presente simples, do passado simples e do futuro com *will* (afirmativa, negativa e pergunta) e uma tabela com cerca de 90 verbos comuns (base, 3ª pessoa, passado, particípio e futuro). Ao clicar em um verbo aparecem frases de exemplo com áudio. Inclui um treino rápido ("Qual o passado de *buy*?").
 - **Regra do -ED**: os três sons do -ed (/t/, /d/, /ɪd/) com a explicação, a pronúncia aproximada e um exercício de colocar palavras ou frases na coluna certa, arrastando, clicando ou respondendo por voz.
-- **Fala**: você ouve uma frase, fala e vê quais palavras foram reconhecidas, com nota em porcentagem. Há frases de trabalho, dia a dia, viagem e frases com -ED.
+- **Hacks**: começos de frase prontos (*I have to…*, *I'd like to…*, *I'm going to…*), conectores para ligar ideias e frases para ganhar tempo ou pedir ajuda, em 12 grupos e com cerca de 100 exemplos com áudio. Tem um treino em que você vê a frase em português e diz em inglês.
+- **Fala**: você ouve uma frase, fala e vê quais palavras foram reconhecidas, com nota em porcentagem. Há mais de 100 frases de trabalho, dia a dia e viagem, frases com -ED e um treino de entrevista com perguntas frequentes e respostas sugeridas.
 - **Escrita**: ditado (ouça e escreva) e tradução (português → inglês), com correção palavra por palavra.
 
 ## Como usar

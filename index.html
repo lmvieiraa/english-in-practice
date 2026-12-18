@@ -122,6 +122,19 @@ td.det{background:var(--card);padding:16px}
 .ex3 h4{margin:0 0 4px;font-size:14px;color:var(--mut);font-weight:600}
 .ex3 p{margin:0;display:flex;align-items:center;justify-content:space-between;gap:4px}
 
+/* Hacks */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin:0 0 22px}
+.steps div{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:14px;padding:12px 14px;font-size:15px}
+.steps b{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:#fff;font:600 14px var(--mono)}
+#htip{margin:16px 0 18px}
+#hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px}
+.hk{background:var(--card);border-radius:14px;padding:14px 8px 12px 16px;border-top:4px solid var(--acc2)}
+.hk b{display:block;font-family:Inter,Arial,sans-serif;font-size:22px;font-weight:600;line-height:1.2}
+.hk .hk-pt{color:var(--mut);font-size:15px;margin:2px 0 10px}
+.hk .ex{margin:0;display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:16px}
+.hk .ex+p{margin:0;color:var(--mut);font-size:14px;padding-right:40px}
+.hk mark,#hres mark{background:none;color:var(--acc2);font-weight:600}
+
 /* ED */
 .rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px}
 .rule{border-radius:16px;padding:18px;background:var(--card);border-top:6px solid var(--c)}
@@ -202,6 +215,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;padding-
     <nav role="tablist" aria-label="Tópicos">
       <button role="tab" data-tab="palavras" id="t-palavras">Palavras</button>
       <button role="tab" data-tab="verbos" id="t-verbos">Verbos e tempos</button>
+      <button role="tab" data-tab="hacks" id="t-hacks">Hacks</button>
       <button role="tab" data-tab="ed" id="t-ed">Regra do -ED</button>
       <button role="tab" data-tab="fala" id="t-fala">Fala</button>
       <button role="tab" data-tab="escrita" id="t-escrita">Escrita</button>
@@ -293,6 +307,38 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;padding-
         <thead><tr><th>Verbo</th><th>Tradução</th><th>Presente</th><th>Passado</th><th>Particípio</th><th>Futuro</th><th>Ouvir</th></tr></thead>
         <tbody></tbody>
       </table>
+    </div>
+  </section>
+
+  <!-- HACKS -->
+  <section id="v-hacks" hidden>
+    <h2>Hacks de conversa</h2>
+    <p class="lead">Começos de frase prontos para encaixar o que você quer dizer. Decore o começo e troque só o final: <b>I have to</b> + <i>call the client</i>, <b>I have to</b> + <i>leave early</i>. Esses blocos de palavras que sempre andam juntos se chamam <i>chunks</i>, e quem fala com fluência usa muitos deles.</p>
+    <div class="steps">
+      <div><b>1</b><span>Escolha um começo de frase</span></div>
+      <div><b>2</b><span>Complete com um verbo ou uma ideia sua</span></div>
+      <div><b>3</b><span>Ligue duas frases com um conector</span></div>
+    </div>
+    <div class="seg" id="hg" role="group" aria-label="Tipo de frase"></div>
+    <p class="tip" id="htip"></p>
+    <div id="hgrid"></div>
+
+    <h2 class="exhead" style="display:block">Treino: monte a frase</h2>
+    <p class="lead" style="margin-top:-6px">Leia a frase em português e diga em inglês usando os hacks do grupo escolhido acima. Travou? Peça uma dica.</p>
+    <div class="stage">
+      <div class="card">
+        <div class="count" id="hcount"></div>
+        <p class="big" id="hpt"></p>
+        <p class="pt" id="hhint">&nbsp;</p>
+        <div class="row">
+          <button class="btn main mic" type="button" id="hmic">MIC Falar</button>
+          <button class="btn" type="button" id="hhb">Dica</button>
+          <button class="btn" type="button" id="hshow">Ver resposta</button>
+          <button class="btn" type="button" id="hnext">Próxima</button>
+        </div>
+        <p class="nomic">O reconhecimento de fala funciona no Chrome, no Edge ou no app Claude para desktop. Aqui você ainda pode pensar na frase, falar em voz alta e conferir com “Ver resposta”.</p>
+      </div>
+      <div class="card res" id="hres" aria-live="polite"></div>
     </div>
   </section>
 
@@ -1177,6 +1223,113 @@ Thank you, you've been very helpful.|Obrigado, você ajudou muito.`)],
 ed:['Frases com -ED',ED.map(e=>[e[3],'Passado de “'+e[0]+'” ('+e[2]+'), som /'+(e[1]==='id'?'ɪd':e[1])+'/ · fala-se '+PRON[e[0]]])]
 };
 
+/* Hacks: começo de frase (chunk)|tradução|exemplo|tradução do exemplo */
+const HACKS=[
+['ter','Ter e ter que','<code>have to</code> + verbo = ter que. Atenção: <code>don’t have to</code> é “não precisa”, não “não pode”.',lines(`I have…|Eu tenho…|I have a meeting at three.|Tenho uma reunião às três.
+I don't have…|Eu não tenho…|I don't have the file yet.|Ainda não tenho o arquivo.
+Do you have…?|Você tem…?|Do you have a minute?|Você tem um minuto?
+I have to…|Eu tenho que…|I have to finish this report today.|Tenho que terminar este relatório hoje.
+I don't have to…|Eu não preciso…|I don't have to work tomorrow.|Não preciso trabalhar amanhã.
+Do I have to…?|Eu tenho que…?|Do I have to sign this form?|Eu tenho que assinar este formulário?
+I had to…|Eu tive que…|I had to leave early yesterday.|Tive que sair cedo ontem.
+I'll have to…|Eu vou ter que…|I'll have to check with my manager.|Vou ter que confirmar com meu gestor.`)],
+['querer','Querer e precisar','<code>want to</code>, <code>need to</code> e <code>would like to</code> + verbo. <code>I’d like to</code> é o jeito educado de dizer <code>I want to</code>.',lines(`I want to…|Eu quero…|I want to improve my English.|Quero melhorar meu inglês.
+I don't want to…|Eu não quero…|I don't want to be late.|Não quero me atrasar.
+I'd like to…|Eu gostaria de…|I'd like to ask a question.|Eu gostaria de fazer uma pergunta.
+Would you like to…?|Você gostaria de…?|Would you like to join us for lunch?|Você gostaria de almoçar com a gente?
+I need to…|Eu preciso…|I need to talk to you.|Preciso falar com você.
+I don't need to…|Eu não preciso…|I don't need to print it, right?|Não preciso imprimir, né?
+I love…|Eu adoro…|I love working with data.|Adoro trabalhar com dados.
+I'd rather…|Eu prefiro…|I'd rather stay home tonight.|Prefiro ficar em casa hoje à noite.`)],
+['futuro','Planos e futuro','<code>going to</code> = plano já decidido. <code>will</code> (’ll) = decisão na hora ou promessa. <code>about to</code> = prestes a.',lines(`I'm going to…|Eu vou… (plano)|I'm going to travel next month.|Vou viajar no mês que vem.
+I'm not going to…|Eu não vou…|I'm not going to change the plan.|Não vou mudar o plano.
+Are you going to…?|Você vai…?|Are you going to present today?|Você vai apresentar hoje?
+I'll…|Eu vou… (decidi agora)|I'll send it right now.|Vou mandar agora mesmo.
+I won't…|Eu não vou…|I won't forget, I promise.|Não vou esquecer, prometo.
+I'm about to…|Estou prestes a…|I'm about to start a call.|Estou prestes a começar uma ligação.
+I'm planning to…|Estou planejando…|I'm planning to take a course.|Estou planejando fazer um curso.
+I'm thinking about…|Estou pensando em…|I'm thinking about changing jobs.|Estou pensando em mudar de emprego.`)],
+['poder','Poder e dever','<code>can</code> = posso, consigo. <code>could</code> = poderia (mais educado). <code>should</code> = deveria. Depois deles, o verbo vem sem <code>to</code>.',lines(`I can…|Eu posso, eu consigo…|I can help you with that.|Posso te ajudar com isso.
+I can't…|Eu não posso, não consigo…|I can't hear you very well.|Não estou conseguindo te ouvir muito bem.
+Can I…?|Posso…?|Can I ask you something?|Posso te perguntar uma coisa?
+Could you…?|Você poderia…?|Could you explain that again?|Você poderia explicar de novo?
+I should…|Eu deveria…|I should go to bed earlier.|Eu deveria dormir mais cedo.
+You should…|Você deveria…|You should try this restaurant.|Você deveria experimentar este restaurante.
+Should we…?|Vamos…? Devemos…?|Should we start now?|Vamos começar agora?
+I was able to…|Eu consegui…|I was able to fix the problem.|Consegui resolver o problema.`)],
+['opiniao','Opinião','Dê a opinião primeiro e explique depois com <code>because</code>. Em inglês, a negação fica no <code>think</code>: <code>I don’t think…</code>',lines(`I think…|Eu acho que…|I think it's a good idea.|Acho que é uma boa ideia.
+I don't think…|Eu acho que não…|I don't think it will work.|Acho que não vai funcionar.
+In my opinion,…|Na minha opinião,…|In my opinion, we need more time.|Na minha opinião, precisamos de mais tempo.
+I feel like…|Sinto que…|I feel like we are close to the answer.|Sinto que estamos perto da resposta.
+I'm not sure if…|Não tenho certeza se…|I'm not sure if this number is correct.|Não tenho certeza se este número está correto.
+I agree with…|Eu concordo com…|I agree with you.|Concordo com você.
+I see your point, but…|Entendo seu ponto, mas…|I see your point, but I think it's risky.|Entendo seu ponto, mas acho arriscado.
+It depends on…|Depende de…|It depends on the budget.|Depende do orçamento.`)],
+['experiencia','Experiências e hábitos','<code>have</code> + particípio fala de experiências sem data (<code>I’ve never…</code>). <code>used to</code> = costumava. <code>be used to</code> = estar acostumado.',lines(`I've never…|Eu nunca…|I've never been to Canada.|Nunca fui ao Canadá.
+Have you ever…?|Você já…?|Have you ever used Python?|Você já usou Python?
+I've been…ing for…|Estou… há…|I've been working here for two years.|Trabalho aqui há dois anos.
+I used to…|Eu costumava…|I used to live in another city.|Eu morava em outra cidade.
+I'm used to…|Estou acostumado a…|I'm used to working remotely.|Estou acostumado a trabalhar remotamente.
+I usually…|Eu geralmente…|I usually start work at nine.|Geralmente começo a trabalhar às nove.
+I just…|Eu acabei de…|I just finished the report.|Acabei de terminar o relatório.
+I've already…|Eu já…|I've already sent the email.|Já mandei o e-mail.`)],
+['existe','Tem, existe, é…','<code>There is</code> (singular) e <code>There are</code> (plural) = “tem” no sentido de existir. <code>It’s</code> + adjetivo + <code>to</code> + verbo.',lines(`There is…|Tem, existe… (singular)|There is a problem with the data.|Tem um problema com os dados.
+There are…|Tem, existem… (plural)|There are three options.|Tem três opções.
+Is there…?|Tem…? Existe…?|Is there a pharmacy near here?|Tem uma farmácia aqui perto?
+There's no need to…|Não precisa…|There's no need to hurry.|Não precisa ter pressa.
+It's easy to…|É fácil…|It's easy to use.|É fácil de usar.
+It's hard to…|É difícil…|It's hard to say.|É difícil dizer.
+It's worth…|Vale a pena…|It's worth trying.|Vale a pena tentar.
+It's time to…|Está na hora de…|It's time to go.|Está na hora de ir.`)],
+['sugestao','Sugestões e pedidos','Para propor algo ou pedir com educação, sem soar mandão.',lines(`Let's…|Vamos…|Let's take a break.|Vamos fazer uma pausa.
+How about…?|Que tal…?|How about Friday?|Que tal sexta?
+Why don't we…?|Por que a gente não…?|Why don't we ask the client?|Por que a gente não pergunta ao cliente?
+What if…?|E se…?|What if we try a different approach?|E se a gente tentar uma abordagem diferente?
+Do you mind if…?|Você se importa se…?|Do you mind if I open the window?|Você se importa se eu abrir a janela?
+Would you mind…ing?|Você se importaria de…?|Would you mind sending me the link?|Você se importaria de me mandar o link?
+Is it possible to…?|É possível…?|Is it possible to change the date?|É possível mudar a data?
+Do you know if…?|Você sabe se…?|Do you know if the store is open?|Você sabe se a loja está aberta?`)],
+['conectores','Conectores','Fale frases curtas e simples e ligue umas às outras com estas palavras. É assim que uma resposta curta vira uma explicação completa.',lines(`and|e|I finished the report and sent it to the client.|Terminei o relatório e mandei para o cliente.
+but|mas|I like the idea, but it's expensive.|Gosto da ideia, mas é cara.
+so|então, por isso|It was raining, so I stayed home.|Estava chovendo, então fiquei em casa.
+because|porque|I'm tired because I worked late.|Estou cansado porque trabalhei até tarde.
+also|também|I also checked the numbers.|Eu também conferi os números.
+however|porém, no entanto|The plan is good. However, we need more time.|O plano é bom. No entanto, precisamos de mais tempo.
+although|embora|Although it was hard, we finished on time.|Embora tenha sido difícil, terminamos no prazo.
+for example|por exemplo|We can use other tools, for example Excel.|Podemos usar outras ferramentas, por exemplo o Excel.
+that's why|é por isso que|The data was wrong. That's why the report changed.|Os dados estavam errados. É por isso que o relatório mudou.
+instead of|em vez de|Let's call instead of sending an email.|Vamos ligar em vez de mandar um e-mail.
+unless|a não ser que|I'll be there, unless it rains.|Vou estar lá, a não ser que chova.
+as soon as|assim que|I'll call you as soon as I arrive.|Te ligo assim que eu chegar.
+on the other hand|por outro lado|It's cheap. On the other hand, it's slow.|É barato. Por outro lado, é lento.
+anyway|enfim, de qualquer forma|Anyway, let's move on.|Enfim, vamos seguir.`)],
+['historia','Contar uma história','Para contar o que aconteceu, siga a ordem e use o passado: <code>First</code> → <code>Then</code> → <code>After that</code> → <code>Finally</code>.',lines(`First,…|Primeiro,…|First, I checked the source data.|Primeiro, conferi os dados de origem.
+Then,…|Depois,…|Then, I removed the duplicates.|Depois, removi os duplicados.
+After that,…|Depois disso,…|After that, I built the dashboard.|Depois disso, construí o dashboard.
+Finally,…|Por fim,…|Finally, I presented it to the team.|Por fim, apresentei para o time.
+In the end,…|No fim,…|In the end, everything worked.|No fim, tudo deu certo.
+At first,…|No começo,…|At first, I didn't understand the problem.|No começo, não entendi o problema.
+Suddenly,…|De repente,…|Suddenly, the system stopped.|De repente, o sistema parou.
+While…|Enquanto…|While I was testing, I found a bug.|Enquanto eu testava, encontrei um bug.`)],
+['tempo','Ganhar tempo','Deu branco? Use uma destas para pensar sem ficar em silêncio. Elas soam naturais e dão alguns segundos para montar a frase.',lines(`Let me think…|Deixa eu pensar…|Let me think for a second.|Deixa eu pensar um segundo.
+That's a good question.|Boa pergunta.|That's a good question. Let me think.|Boa pergunta. Deixa eu pensar.
+Well,…|Bem,…|Well, it depends.|Bem, depende.
+How can I put it…|Como posso dizer…|How can I put it… it was a challenge.|Como posso dizer… foi um desafio.
+What I mean is…|O que eu quero dizer é…|What I mean is that we need more data.|O que eu quero dizer é que precisamos de mais dados.
+In other words,…|Em outras palavras,…|In other words, the plan changed.|Em outras palavras, o plano mudou.
+The thing is…|A questão é que…|The thing is, we don't have enough time.|A questão é que não temos tempo suficiente.
+To be honest,…|Para ser sincero,…|To be honest, I'm not sure.|Para ser sincero, não tenho certeza.`)],
+['resgate','Salva-vidas','Para quando você não entendeu ou não lembra uma palavra. Até nativos usam essas frases o tempo todo.',lines(`Sorry, could you repeat that?|Desculpe, pode repetir?|Sorry, could you repeat that, please?|Desculpe, pode repetir, por favor?
+Could you speak more slowly?|Pode falar mais devagar?|Could you speak more slowly, please?|Pode falar mais devagar, por favor?
+What do you mean by…?|O que você quer dizer com…?|What do you mean by pipeline?|O que você quer dizer com pipeline?
+How do you say… in English?|Como se diz… em inglês?|How do you say prazo in English?|Como se diz prazo em inglês?
+What's the word for…?|Qual é a palavra para…?|What's the word for this in English?|Qual é a palavra para isso em inglês?
+I'm not sure how to say this, but…|Não sei bem como dizer, mas…|I'm not sure how to say this, but I disagree.|Não sei bem como dizer isso, mas discordo.
+Let me rephrase that.|Deixa eu reformular.|Sorry, let me rephrase that.|Desculpe, deixa eu reformular.
+Did I say that right?|Eu falei certo?|Sorry, did I say that right?|Desculpe, eu falei certo?
+Just to confirm,…|Só para confirmar,…|Just to confirm, the meeting is at ten?|Só para confirmar, a reunião é às dez?`)]
+];
+
 /* ---------- PROGRESSO ---------- */
 const KEY='ingles-pratica-v1';
 let store={};try{store=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
@@ -1296,7 +1449,7 @@ function marked(sentence,ma,cls='r'){let k=0;return sentence.split(/\s+/).map(w=
 function compare(target,said){const a=toks(target),b=toks(said),r=align(a,b);return{...r,score:Math.min(1,r.score),html:marked(target,r.ma),said:marked(said,r.mb,'r')}}
 
 /* ---------- ABAS ---------- */
-const TABS=['palavras','verbos','ed','fala','escrita'];
+const TABS=['palavras','verbos','hacks','ed','fala','escrita'];
 function route(){const h=location.hash.slice(1),t=TABS.includes(h)?h:'palavras';
   for(const b of $$('[role=tab]'))b.setAttribute('aria-selected',b.dataset.tab===t);
   for(const s of $$('main > section'))s.hidden=s.id!=='v-'+t;stopMic()}
@@ -1423,6 +1576,34 @@ $('#fmic').onclick=e=>{let acc='',tm;const live=t=>{$('#fres').innerHTML=`<h3>Ou
   listen({partial:t=>{clearTimeout(tm);live((acc+' '+t).trim())},final:t=>{acc=(acc+' '+t).trim();live(acc);clearTimeout(tm);tm=setTimeout(stopMic,fAns()?3500:1400)},
     end:()=>{clearTimeout(tm);fResult(acc)},err:()=>{$('#fres').innerHTML='<h3>Seu resultado</h3><p class="muted">'+MICERR+'</p>'}},e.currentTarget)};
 fLoad();
+
+/* ---------- HACKS ---------- */
+/* Destaca no exemplo as partes do começo de frase (ex.: "I've been…ing for…") */
+function hMark(start,ex){const parts=start.split('…').map(s=>s.replace(/[?,.]+$/,'').trim()).filter(Boolean);
+  let out='',pos=0;const low=ex.toLowerCase();
+  for(const p of parts){const i=low.indexOf(p.toLowerCase(),pos);if(i<0)continue;out+=esc(ex.slice(pos,i))+'<mark>'+esc(ex.slice(i,i+p.length))+'</mark>';pos=i+p.length}
+  return out+esc(ex.slice(pos))}
+let hGroup=HACKS[0],hList=[],hi=0;
+$('#hg').innerHTML=HACKS.map((g,i)=>`<button type="button" data-h="${g[0]}" aria-pressed="${i===0}">${g[1]}</button>`).join('');
+function hRender(){const[,,tip,items]=hGroup;$('#htip').innerHTML=tip;
+  $('#hgrid').innerHTML=items.map(([s,pt,ex,ept])=>`<div class="hk"><b>${esc(s)}</b><div class="hk-pt">${esc(pt)}</div><p class="ex"><span>${hMark(s,ex)}</span>${spkBtn(ex,1)}</p><p>${esc(ept)}</p></div>`).join('');
+  hList=shuffle(items);hi=0;hShow()}
+const hIntro='<h3>Seu resultado</h3><p class="muted" style="margin:0">Pense na frase, clique em Falar e diga em inglês. Não precisa ser idêntica à resposta: o importante é usar o começo de frase certo.</p>';
+function hShow(){const[s,,,ept]=hList[hi];$('#hcount').textContent=`Frase ${hi+1} de ${hList.length} · ${hGroup[1]}`;
+  $('#hpt').textContent=ept;$('#hhint').innerHTML='&nbsp;';$('#hres').innerHTML=hIntro}
+function hAnswer(extra){const ex=hList[hi][2];
+  $('#hres').innerHTML=`<h3>Resposta</h3><p class="ex" style="display:flex;align-items:center;gap:6px;font-size:22px;font-family:Inter,Arial,sans-serif;margin:0"><span>${hMark(hList[hi][0],ex)}</span>${spkBtn(ex)}</p>${extra||''}`}
+segInit('#hg',b=>{hGroup=HACKS.find(g=>g[0]===b.dataset.h);stopMic();hRender()});
+$('#hhb').onclick=()=>{$('#hhint').innerHTML=`Dica: comece com <b>${esc(hList[hi][0])}</b> (${esc(hList[hi][1])})`};
+$('#hshow').onclick=()=>{stopMic();hAnswer();say(hList[hi][2])};
+$('#hnext').onclick=()=>{stopMic();hi=(hi+1)%hList.length;hShow()};
+$('#hmic').onclick=e=>{let acc='',tm;const live=t=>{$('#hres').innerHTML=`<h3>Ouvindo…</h3><div class="words">${esc(t)}</div>`};
+  listen({partial:t=>{clearTimeout(tm);live((acc+' '+t).trim())},final:t=>{acc=(acc+' '+t).trim();live(acc);clearTimeout(tm);tm=setTimeout(stopMic,1800)},
+    end:()=>{clearTimeout(tm);if(!acc.trim()){$('#hres').innerHTML='<h3>Seu resultado</h3><p class="muted">Não ouvi nada. Tente de novo, mais perto do microfone.</p>';return}
+      const r=compare(hList[hi][2],acc),pc=Math.round(r.score*100),ok=pc>=80;score(ok);
+      $('#hres').innerHTML=`<h3>Seu resultado</h3><div class="verdict">${pc}% ${pc===100?'· Perfeito!':ok?'· Muito bem!':pc>=50?'· Quase lá':'· Tente de novo'}</div><div class="bar"><i style="width:${pc}%"></i></div><div class="words">${r.html}</div><p class="said">Reconhecido: “${esc(acc)}”</p><p class="muted" style="margin:0">Comparado com a resposta de exemplo. Se você disse a mesma ideia de outro jeito, também vale.</p>`},
+    err:()=>{$('#hres').innerHTML='<h3>Seu resultado</h3><p class="muted">'+MICERR+'</p>'}},e.currentTarget)};
+hRender();
 
 /* ---------- ESCRITA ---------- */
 let eMode='dit',eDeck='trabalho',eList=[],ei=0,eDone=false;
